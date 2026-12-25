@@ -5,7 +5,6 @@ import (
 
 	"github.com/xtls/xray-core/common/errors"
 	"github.com/xtls/xray-core/common/protocol"
-	"github.com/xtls/xray-core/common/serial"
 	"github.com/xtls/xray-core/proxy/socks"
 	"google.golang.org/protobuf/proto"
 )
@@ -82,7 +81,6 @@ func (v *SocksClientConfig) Build() (proto.Message, error) {
 	if v.LegacyServers != nil {
 		return nil, errors.PrintRemovedFeatureError(`SOCKS outbound "settings.servers"`, `flat "settings" ("address", "port", ... directly in "settings")`)
 	}
-	config := new(socks.ClientConfig)
 
 	config := &socks.ClientConfig{
 		Address: v.Address.Build(),

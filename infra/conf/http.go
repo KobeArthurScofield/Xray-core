@@ -5,7 +5,6 @@ import (
 
 	"github.com/xtls/xray-core/common/errors"
 	"github.com/xtls/xray-core/common/protocol"
-	"github.com/xtls/xray-core/common/serial"
 	"github.com/xtls/xray-core/proxy/http"
 	"google.golang.org/protobuf/proto"
 )
@@ -80,7 +79,7 @@ func (v *HTTPClientConfig) Build() (proto.Message, error) {
 			Username: v.Username,
 			Password: v.Password,
 		}
-		config.Authinfo := account.Build()
+		config.Authinfo = account.Build()
 	}
 
 	config.Header = make([]*http.Header, 0, 32)

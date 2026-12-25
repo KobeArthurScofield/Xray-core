@@ -242,11 +242,11 @@ func (c *VLessOutboundConfig) Build() (proto.Message, error) {
 	if c.LegacyVnext != nil {
 		return nil, errors.PrintRemovedFeatureError(`VLESS outbound "settings.vnext"`, `flat "settings" ("address", "port", ... directly in "settings")`)
 	}
+
 	multiplex, err := c.Multiplex.Build()
 	if err != nil {
 		return nil, err
 	}
-	config := &outbound.Config{Multiplex: multiplex}
 
 	uid, err := uuid.ParseString(c.Id)
 	if err != nil {
@@ -286,9 +286,10 @@ func (c *VLessOutboundConfig) Build() (proto.Message, error) {
 	account.Seconds = enc.seconds
 
 	config := &outbound.Config{
-		Address:  c.Address.Build(),
-		Port:     uint32(c.Port),
-		Authinfo: account,
+		Address:   c.Address.Build(),
+		Port:      uint32(c.Port),
+		Authinfo:  account,
+		Multiplex: multiplex,
 		User: &protocol.User{
 			Level: c.Level,
 			Email: c.Email,

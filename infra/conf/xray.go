@@ -253,7 +253,7 @@ func validateXDrive(ts proto.Message, ss *internet.StreamConfig, pl *net.PortLis
 	}
 	switch c := ts.(type) {
 	case *outbound.Config:
-		a, err := c.Vnext.User.Account.GetInstance()
+		a, err := c.Authinfo.GetInstance()
 		if err != nil {
 			return err
 		}
