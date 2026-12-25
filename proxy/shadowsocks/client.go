@@ -129,7 +129,7 @@ func (c *Client) Process(ctx context.Context, link *buf.Link) error {
 		responseDone := func() error {
 			defer timer.SetTimeout(sessionPolicy.Timeouts.UplinkOnly)
 
-			responseReader, err := ReadTCPResponse(request.Authinfo, conn)
+			responseReader, err := ReadTCPResponse(request.Authinfo.(MemoryAccount), conn)
 			if err != nil {
 				return err
 			}
