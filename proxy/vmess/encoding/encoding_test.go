@@ -101,15 +101,6 @@ func TestInvalidRequest(t *testing.T) {
 		Security: protocol.SecurityType_AES128_GCM,
 	}
 
-	expectedRequest := &protocol.RequestHeader{
-		Version:  1,
-		User:     user,
-		Command:  protocol.RequestCommand(100),
-		Address:  net.DomainAddress("www.example.com"),
-		Port:     net.Port(443),
-		Security: protocol.SecurityType_AES128_GCM,
-	}
-
 	buffer := buf.New()
 	client := NewClientSession(context.TODO(), 0)
 	common.Must(client.EncodeRequestHeader(sourceRequest, buffer))

@@ -37,7 +37,7 @@ func TestH2TunnelChromium(t *testing.T) {
 	})}}
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
-	go c.setUpHTTPTunnel(ctx, net.TCPDestination(net.LocalHostIP, 443), "example.com:443", nil, nil, nil, nil)
+	go c.setUpHTTPTunnel(ctx, net.TCPDestination(net.LocalHostIP, 443), "example.com:443", nil, nil, nil)
 
 	conn := gotls.Server(server, &gotls.Config{Certificates: []gotls.Certificate{pair}, NextProtos: []string{"h2"}})
 	conn.SetDeadline(time.Now().Add(10 * time.Second))

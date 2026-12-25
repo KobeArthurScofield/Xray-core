@@ -160,8 +160,12 @@ func (h *Handler) process(ctx context.Context, link *buf.Link, command protocol.
 
 	behaviorSeed := crc64.Checksum(hashkdf.Sum(nil), crc64.MakeTable(crc64.ISO))
 
+	sessionPolicy := h.policyManager.ForLevel(0)
+	if request.User != nil {
+		sessionPolicy = h.policyManager.ForLevel(request.User.Level)
+	}
+
 	clientSession := encoding.NewClientSession(ctx, int64(behaviorSeed))
-	sessionPolicy := h.policyManager.ForLevel(request.User.Level)
 	ctx, cancel := context.WithCancel(ctx)
 	timer := signal.CancelAfterInactivity(ctx, cancel, sessionPolicy.Timeouts.ConnectionIdle)
 	if native {

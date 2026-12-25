@@ -97,7 +97,6 @@ func (c *Client) Process(ctx context.Context, link *buf.Link) error {
 
 	dest := c.destination
 	authinfo := c.authinfo
-	user := c.user
 	var conn stat.Connection
 
 	var mbuf buf.MultiBuffer
@@ -121,7 +120,7 @@ func (c *Client) Process(ctx context.Context, link *buf.Link) error {
 	}
 
 	if err := retry.ExponentialBackoff(5, 100).On(func() error {
-		netConn, err := c.setUpHTTPTunnel(ctx, dest, targetAddr, authinfo, user, header, firstPayload)
+		netConn, err := c.setUpHTTPTunnel(ctx, dest, targetAddr, authinfo, header, firstPayload)
 		if netConn != nil {
 			if _, ok := netConn.(*http2Conn); !ok {
 				if _, err := netConn.Write(firstPayload); err != nil {
@@ -142,6 +141,7 @@ func (c *Client) Process(ctx context.Context, link *buf.Link) error {
 		}
 	}()
 
+	user := c.user
 	p := c.policyManager.ForLevel(0)
 	if user != nil {
 		p = c.policyManager.ForLevel(user.Level)
@@ -211,7 +211,7 @@ func fillRequestHeader(ctx context.Context, header []*Header) ([]*Header, error)
 }
 
 // setUpHTTPTunnel will create a socket tunnel via HTTP CONNECT method
-func (c *Client) setUpHTTPTunnel(ctx context.Context, dest net.Destination, target string, authinfo *Account, user *protocol.MemoryUser, header []*Header, firstPayload []byte) (net.Conn, error) {
+func (c *Client) setUpHTTPTunnel(ctx context.Context, dest net.Destination, target string, authinfo *Account, header []*Header, firstPayload []byte) (net.Conn, error) {
 	req := &http.Request{
 		Method: http.MethodConnect,
 		URL:    &url.URL{Host: target},

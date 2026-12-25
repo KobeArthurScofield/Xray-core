@@ -100,10 +100,12 @@ func New(ctx context.Context, config *Config) (*Handler, error) {
 	if a.Reverse == nil {
 		handler.testpre = a.Testpre
 	} else {
+		inboundUser := handler.user
+		inboundUser.Account = authinfo
 		rvsCtx := session.ContextWithInbound(ctx, &session.Inbound{
 			Tag:           a.Reverse.Tag,
 			Name:          "vless-reverse",
-			User:          handler.user, // TODO: email
+			User:          inboundUser, // TODO: email
 			CanSpliceCopy: 3,
 		})
 		if sc := a.Reverse.Sniffing; sc != nil && sc.Enabled {
@@ -319,7 +321,10 @@ func (h *Handler) process(ctx context.Context, link *buf.Link, command protocol.
 		ob.CanSpliceCopy = 3
 	}
 
-	sessionPolicy := h.policyManager.ForLevel(request.User.Level)
+	sessionPolicy := h.policyManager.ForLevel(0)
+	if request.User != nil {
+		sessionPolicy = h.policyManager.ForLevel(request.User.Level)
+	}
 	timer = signal.CancelAfterInactivity(ctx, cancel, sessionPolicy.Timeouts.ConnectionIdle)
 
 	if requestAddons.Flow == vless.XRV {

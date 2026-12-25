@@ -80,7 +80,11 @@ func (c *Client) Process(ctx context.Context, link *buf.Link) error {
 		}
 	}()
 
-	p := c.policyManager.ForLevel(c.user.Level)
+	user := c.user
+	p := c.policyManager.ForLevel(0)
+	if user != nil {
+		p = c.policyManager.ForLevel(c.user.Level)
+	}
 
 	request := &protocol.RequestHeader{
 		Version: socks5Version,
