@@ -5,10 +5,10 @@ import (
 	"github.com/xtls/xray-core/common/net"
 )
 
-func NewServerDestination(address net.IPOrDomain, port uint32) (*net.Destination, err) {
+func NewServerDestination(address *net.IPOrDomain, port uint32) (net.Destination, error) {
 	if address == nil {
 		return nil, errors.New("server address is not set")
 	}
-	dest := net.TCPDestination(spec.Address.AsAddress(), net.Port(spec.Port))
+	dest := net.TCPDestination(address.AsAddress(), net.Port(port))
 	return dest, nil
 }
