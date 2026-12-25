@@ -29,8 +29,8 @@ func (c *MasqueClientConfig) Build() (proto.Message, error) {
 		}
 	}
 	return &masque.ClientConfig{
-		Address: c.Address.Build(),
-		Port:    uint32(c.Port),
+		Address:   c.Address.Build(),
+		Port:      uint32(c.Port),
 		RemoteDns: c.RemoteDNS,
 		User: &protocol.User{
 			Email: c.Email,

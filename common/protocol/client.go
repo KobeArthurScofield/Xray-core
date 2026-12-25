@@ -13,3 +13,10 @@ func NewServerDestination(address *net.IPOrDomain, port uint32) (net.Destination
 	dest := net.TCPDestination(address.AsAddress(), net.Port(port))
 	return dest, nil
 }
+
+func (u *User) ToOutboundMemoryUser() *MemoryUser {
+	return &MemoryUser{
+		Email:   u.Email,
+		Level:   u.Level,
+	}
+}

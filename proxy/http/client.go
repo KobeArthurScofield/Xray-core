@@ -33,7 +33,7 @@ import (
 type Client struct {
 	parent        *proxyman.Handler
 	destination   net.Destination
-	authinfo      *Account
+	authinfo      Account
 	user          *protocol.MemoryUser
 	policyManager *policy.Instance
 	header        []*Header
@@ -68,16 +68,12 @@ func NewClient(ctx context.Context, config *ClientConfig) (*Client, error) {
 	if err != nil {
 		return nil, errors.New("failed to get server destination").Base(err)
 	}
-	user, err := config.User.ToMemoryUser()
-	if err != nil {
-		return nil, errors.New("failed to get user info").Base(err)
-	}
 
 	return &Client{
 		parent:        proxyman.FromContext(ctx),
 		destination:   dest,
 		authinfo:      config.Authinfo,
-		user:          user,
+		user:          config.User.ToOutboundMemoryUser(),
 		policyManager: instance.Policy,
 		header:        config.Header,
 	}, nil

@@ -144,8 +144,8 @@ func (c *VMessOutboundConfig) Build() (proto.Message, error) {
 		Authinfo:  vmessAuth.Build(),
 		Multiplex: multiplex,
 		User: &protocol.User{
-			Level:   c.Level,
-			Email:   c.Email,
+			Level: c.Level,
+			Email: c.Email,
 		},
 	}
 

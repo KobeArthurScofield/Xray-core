@@ -34,16 +34,12 @@ func NewClient(ctx context.Context, config *ClientConfig) (*Client, error) {
 	if err != nil {
 		return nil, errors.New("failed to get server destination").Base(err)
 	}
-	user, err := config.User.ToMemoryUser()
-	if err != nil {
-		return nil, errors.New("failed to get user info").Base(err)
-	}
 
 	client := &Client{
 		parent:        proxyman.FromContext(ctx),
 		destination:   dest,
 		authinfo:      config.Authinfo,
-		user:          user,
+		user:          config.User.ToOutboundMemoryUser(),
 		policyManager: instance.Policy,
 	}
 	return client, nil

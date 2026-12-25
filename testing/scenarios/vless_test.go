@@ -268,7 +268,7 @@ func TestVlessTls(t *testing.T) {
 					Address: net.NewIPOrDomain(net.LocalHostIP),
 					Port:    uint32(serverPort),
 					Authinfo: &vless.Account{
-							Id: userID.String(),
+						Id: userID.String(),
 					},
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
