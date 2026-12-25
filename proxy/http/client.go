@@ -33,7 +33,7 @@ import (
 type Client struct {
 	parent        *proxyman.Handler
 	destination   net.Destination
-	authinfo      Account
+	authinfo      *Account
 	user          *protocol.MemoryUser
 	policyManager *policy.Instance
 	header        []*Header
@@ -220,8 +220,7 @@ func (c *Client) setUpHTTPTunnel(ctx context.Context, dest net.Destination, targ
 	}
 
 	if authinfo != nil {
-		account := authinfo.(*Account)
-		auth := account.GetUsername() + ":" + account.GetPassword()
+		auth := authinfo.GetUsername() + ":" + authinfo.GetPassword()
 		req.Header.Set("Proxy-Authorization", "Basic "+base64.StdEncoding.EncodeToString([]byte(auth)))
 	}
 

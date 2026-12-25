@@ -40,7 +40,7 @@ type Handler struct {
 	parent        *proxyman.Handler
 	destination   net.Destination
 	authinfo      *vless.MemoryAccount
-	user          *protocol.OutboundMemoryUser
+	user          *protocol.MemoryUser
 	policyManager *policy.Instance
 	encryption    *encryption.ClientInstance
 	closeReverse  func()
@@ -67,13 +67,17 @@ func New(ctx context.Context, config *Config) (*Handler, error) {
 	if err != nil {
 		return nil, errors.New("failed to get server destination").Base(err)
 	}
+	authinfo, err := config.Authinfo.AsAccount()
+	if err != nil {
+		return nil, errors.New("user account for authentication is not valid").Base(err)
+	}
 
 	a := config.Authinfo.(*vless.MemoryAccount)
 
 	handler := &Handler{
 		parent:        parent,
 		destination:   dest,
-		authinfo:      config.Authinfo,
+		authinfo:      authinfo,
 		user:          config.User.ToOutboundMemoryUser(),
 		policyManager: instance.Policy,
 	}

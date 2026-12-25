@@ -34,11 +34,15 @@ func NewClient(ctx context.Context, config *ClientConfig) (*Client, error) {
 	if err != nil {
 		return nil, errors.New("failed to get server destination").Base(err)
 	}
+	authinfo, err := config.Authinfo.AsAccount()
+	if err != nil {
+		return errors.New("user account for authentication is not valid").Base(err)
+	}
 
 	client := &Client{
 		parent:        proxyman.FromContext(ctx),
 		destination:   dest,
-		authinfo:      config.Authinfo,
+		authinfo:      authinfo,
 		user:          config.User.ToOutboundMemoryUser(),
 		policyManager: instance.Policy,
 	}
@@ -96,12 +100,11 @@ func (c *Client) Process(ctx context.Context, link *buf.Link) error {
 	}
 
 	user := c.user
-	authinfo := c.authinfo
-	_, ok := authinfo.(*MemoryAccount)
+	_, ok := c.authinfo.(*MemoryAccount)
 	if !ok {
 		return errors.New("user account for authentication is not valid")
 	}
-	request.Authinfo = authinfo
+	request.Authinfo = c.authinfo
 
 	sessionPolicy := c.policyManager.ForLevel(user.Level)
 	ctx, cancel := context.WithCancel(ctx)

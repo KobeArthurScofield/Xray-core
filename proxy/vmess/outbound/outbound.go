@@ -47,11 +47,15 @@ func New(ctx context.Context, config *Config) (*Handler, error) {
 	if err != nil {
 		return nil, errors.New("failed to get server destination").Base(err)
 	}
+	authinfo, err := config.Authinfo.AsAccount()
+	if err != nil {
+		return nil, errors.New("user account for authentication is not valid").Base(err)
+	}
 
 	handler := &Handler{
 		parent:        parent,
 		destination:   dest,
-		authinfo:      config.Authinfo,
+		authinfo:      authinfo,
 		user:          config.User.ToOutboundMemoryUser(),
 		policyManager: instance.Policy,
 	}
