@@ -7,7 +7,8 @@ import (
 
 func NewServerDestination(address *net.IPOrDomain, port uint32) (net.Destination, error) {
 	if address == nil {
-		return &net.Destination{}, errors.New("server address is not set")
+		var baddest net.Destination
+		return baddest, errors.New("server address is not set")
 	}
 	dest := net.TCPDestination(address.AsAddress(), net.Port(port))
 	return dest, nil
