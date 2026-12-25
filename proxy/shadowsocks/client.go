@@ -102,7 +102,10 @@ func (c *Client) Process(ctx context.Context, link *buf.Link) error {
 		request.Command = protocol.RequestCommandUDP
 	}
 
-	sessionPolicy := c.policyManager.ForLevel(user.Level)
+	sessionPolicy := c.policyManager.ForLevel(0)
+	if user != nil {
+		sessionPolicy = c.policyManager.ForLevel(user.Level)
+	}
 	ctx, cancel := context.WithCancel(ctx)
 	timer := signal.CancelAfterInactivity(ctx, cancel, sessionPolicy.Timeouts.ConnectionIdle)
 
@@ -164,6 +167,7 @@ func (c *Client) Process(ctx context.Context, link *buf.Link) error {
 		responseDone := func() error {
 			defer timer.SetTimeout(sessionPolicy.Timeouts.UplinkOnly)
 
+			user.Account = c.authinfo
 			reader := &UDPReader{
 				Reader: conn,
 				User:   user,
