@@ -82,29 +82,31 @@ func New(ctx context.Context, config *Config) (*Handler, error) {
 
 	handler.ctx, handler.stop = context.WithCancel(ctx)
 
-	if authinfo.Encryption != "" && authinfo.Encryption != "none" {
-		s := strings.Split(authinfo.Encryption, ".")
+	a := authinfo.(*vless.MemoryAccount)
+
+	if a.Encryption != "" && a.Encryption != "none" {
+		s := strings.Split(a.Encryption, ".")
 		var nfsPKeysBytes [][]byte
 		for _, r := range s {
 			b, _ := base64.RawURLEncoding.DecodeString(r)
 			nfsPKeysBytes = append(nfsPKeysBytes, b)
 		}
 		handler.encryption = &encryption.ClientInstance{}
-		if err := handler.encryption.Init(nfsPKeysBytes, authinfo.XorMode, authinfo.Seconds, authinfo.Padding); err != nil {
+		if err := handler.encryption.Init(nfsPKeysBytes, a.XorMode, a.Seconds, a.Padding); err != nil {
 			return nil, errors.New("failed to use encryption").Base(err)
 		}
 	}
 
-	if authinfo.Reverse == nil {
-		handler.testpre = authinfo.Testpre
+	if a.Reverse == nil {
+		handler.testpre = a.Testpre
 	} else {
 		rvsCtx := session.ContextWithInbound(ctx, &session.Inbound{
-			Tag:           authinfo.Reverse.Tag,
+			Tag:           a.Reverse.Tag,
 			Name:          "vless-reverse",
 			User:          handler.user, // TODO: email
 			CanSpliceCopy: 3,
 		})
-		if sc := authinfo.Reverse.Sniffing; sc != nil && sc.Enabled {
+		if sc := a.Reverse.Sniffing; sc != nil && sc.Enabled {
 			request, err := proxymanConfig.BuildSniffingRequest(sc)
 			if err != nil {
 				return nil, errors.New("failed to build reverse sniffing request").Base(err)

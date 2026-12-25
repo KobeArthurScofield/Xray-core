@@ -87,24 +87,20 @@ func (c *Client) Process(ctx context.Context, link *buf.Link) error {
 
 	defer conn.Close()
 
+	user := c.user
+
 	request := &protocol.RequestHeader{
-		Version: Version,
-		Address: destination.Address,
-		Port:    destination.Port,
-		User:    c.user,
+		Version:  Version,
+		Address:  destination.Address,
+		Port:     destination.Port,
+		User:     user,
+		Authinfo: c.authinfo
 	}
 	if destination.Network == net.Network_TCP {
 		request.Command = protocol.RequestCommandTCP
 	} else {
 		request.Command = protocol.RequestCommandUDP
 	}
-
-	user := c.user
-	_, ok := c.authinfo
-	if !ok {
-		return errors.New("user account for authentication is not valid")
-	}
-	request.Authinfo = c.authinfo
 
 	sessionPolicy := c.policyManager.ForLevel(user.Level)
 	ctx, cancel := context.WithCancel(ctx)
@@ -133,7 +129,7 @@ func (c *Client) Process(ctx context.Context, link *buf.Link) error {
 		responseDone := func() error {
 			defer timer.SetTimeout(sessionPolicy.Timeouts.UplinkOnly)
 
-			responseReader, err := ReadTCPResponse(request.authinfo, conn)
+			responseReader, err := ReadTCPResponse(request.Authinfo, conn)
 			if err != nil {
 				return err
 			}
