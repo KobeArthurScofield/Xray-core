@@ -15,8 +15,11 @@ func NewServerDestination(address *net.IPOrDomain, port uint32) (net.Destination
 }
 
 func (u *User) ToOutboundMemoryUser() *MemoryUser {
-	return &MemoryUser{
-		Email: u.Email,
-		Level: u.Level,
+	if u != nil {
+		return &MemoryUser{
+			Email: u.Email,
+			Level: u.Level,
+		}
 	}
+	return nil
 }

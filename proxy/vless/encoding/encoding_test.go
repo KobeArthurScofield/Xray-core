@@ -31,7 +31,7 @@ func TestRequestSerialization(t *testing.T) {
 	}
 	user.Account = toAccount(account)
 
-	expectedRequest := &protocol.RequestHeader{
+	sourceRequest := &protocol.RequestHeader{
 		Version:  Version,
 		User:     user,
 		Authinfo: toAccount(account),
@@ -39,10 +39,19 @@ func TestRequestSerialization(t *testing.T) {
 		Address:  net.DomainAddress("www.example.com"),
 		Port:     net.Port(443),
 	}
+	sourceAddons := &Addons{}
+
+	expectedRequest := &protocol.RequestHeader{
+		Version:  Version,
+		User:     user,
+		Command:  protocol.RequestCommandTCP,
+		Address:  net.DomainAddress("www.example.com"),
+		Port:     net.Port(443),
+	}
 	expectedAddons := &Addons{}
 
 	buffer := buf.StackNew()
-	common.Must(EncodeRequestHeader(&buffer, expectedRequest, expectedAddons))
+	common.Must(EncodeRequestHeader(&buffer, sourceRequest, sourceAddons))
 
 	Validator := vless.NewMemoryValidator(t.Context())
 	Validator.Add(user)
@@ -73,7 +82,7 @@ func TestInvalidRequest(t *testing.T) {
 	}
 	user.Account = toAccount(account)
 
-	expectedRequest := &protocol.RequestHeader{
+	sourceRequest := &protocol.RequestHeader{
 		Version:  Version,
 		User:     user,
 		Authinfo: toAccount(account),
@@ -81,10 +90,19 @@ func TestInvalidRequest(t *testing.T) {
 		Address:  net.DomainAddress("www.example.com"),
 		Port:     net.Port(443),
 	}
+	sourceAddons := &Addons{}
+
+	expectedRequest := &protocol.RequestHeader{
+		Version:  Version,
+		User:     user,
+		Command:  protocol.RequestCommand(100),
+		Address:  net.DomainAddress("www.example.com"),
+		Port:     net.Port(443),
+	}
 	expectedAddons := &Addons{}
 
 	buffer := buf.StackNew()
-	common.Must(EncodeRequestHeader(&buffer, expectedRequest, expectedAddons))
+	common.Must(EncodeRequestHeader(&buffer, sourceRequest, sourceAddons))
 
 	Validator := vless.NewMemoryValidator(t.Context())
 	Validator.Add(user)
@@ -106,17 +124,25 @@ func TestMuxRequest(t *testing.T) {
 	}
 	user.Account = toAccount(account)
 
-	expectedRequest := &protocol.RequestHeader{
+	sourceRequest := &protocol.RequestHeader{
 		Version:  Version,
 		User:     user,
 		Authinfo: toAccount(account),
 		Command:  protocol.RequestCommandMux,
 		Address:  net.DomainAddress("v1.mux.cool"),
 	}
+	sourceAddons := &Addons{}
+
+	expectedRequest := &protocol.RequestHeader{
+		Version:  Version,
+		User:     user,
+		Command:  protocol.RequestCommandMux,
+		Address:  net.DomainAddress("v1.mux.cool"),
+	}
 	expectedAddons := &Addons{}
 
 	buffer := buf.StackNew()
-	common.Must(EncodeRequestHeader(&buffer, expectedRequest, expectedAddons))
+	common.Must(EncodeRequestHeader(&buffer, sourceRequest, sourceAddons))
 
 	Validator := vless.NewMemoryValidator(t.Context())
 	Validator.Add(user)
