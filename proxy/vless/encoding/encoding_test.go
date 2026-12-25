@@ -29,14 +29,14 @@ func TestRequestSerialization(t *testing.T) {
 	account := &vless.Account{
 		Id: id.String(),
 	}
-	user.Account = toAccount(account)
 
 	expectedRequest := &protocol.RequestHeader{
-		Version: Version,
-		User:    user,
-		Command: protocol.RequestCommandTCP,
-		Address: net.DomainAddress("www.example.com"),
-		Port:    net.Port(443),
+		Version:  Version,
+		User:     user,
+		Authinfo: toAccount(account),
+		Command:  protocol.RequestCommandTCP,
+		Address:  net.DomainAddress("www.example.com"),
+		Port:     net.Port(443),
 	}
 	expectedAddons := &Addons{}
 
@@ -70,14 +70,14 @@ func TestInvalidRequest(t *testing.T) {
 	account := &vless.Account{
 		Id: id.String(),
 	}
-	user.Account = toAccount(account)
 
 	expectedRequest := &protocol.RequestHeader{
-		Version: Version,
-		User:    user,
-		Command: protocol.RequestCommand(100),
-		Address: net.DomainAddress("www.example.com"),
-		Port:    net.Port(443),
+		Version:  Version,
+		User:     user,
+		Authinfo: toAccount(account),
+		Command:  protocol.RequestCommand(100),
+		Address:  net.DomainAddress("www.example.com"),
+		Port:     net.Port(443),
 	}
 	expectedAddons := &Addons{}
 
@@ -102,13 +102,13 @@ func TestMuxRequest(t *testing.T) {
 	account := &vless.Account{
 		Id: id.String(),
 	}
-	user.Account = toAccount(account)
 
 	expectedRequest := &protocol.RequestHeader{
-		Version: Version,
-		User:    user,
-		Command: protocol.RequestCommandMux,
-		Address: net.DomainAddress("v1.mux.cool"),
+		Version:  Version,
+		User:     user,
+		Authinfo: toAccount(account),
+		Command:  protocol.RequestCommandMux,
+		Address:  net.DomainAddress("v1.mux.cool"),
 	}
 	expectedAddons := &Addons{}
 

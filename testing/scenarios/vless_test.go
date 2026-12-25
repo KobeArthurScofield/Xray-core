@@ -153,8 +153,8 @@ func testVlessTCP(t *testing.T, nativeMux bool) {
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
 					Multiplex: multiplex,
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(outboundPort),
+					Address:   net.NewIPOrDomain(net.LocalHostIP),
+					Port:      uint32(outboundPort),
 					Authinfo: vless.Account{
 						Id: userID.String(),
 					},

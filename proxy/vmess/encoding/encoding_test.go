@@ -30,11 +30,11 @@ func TestRequestSerialization(t *testing.T) {
 	account := &vmess.Account{
 		Id: id.String(),
 	}
-	user.Account = toAccount(account)
 
 	expectedRequest := &protocol.RequestHeader{
 		Version:  1,
 		User:     user,
+		Authinfo: toAccount(account),
 		Command:  protocol.RequestCommandTCP,
 		Address:  net.DomainAddress("www.example.com"),
 		Port:     net.Port(443),
@@ -79,11 +79,11 @@ func TestInvalidRequest(t *testing.T) {
 	account := &vmess.Account{
 		Id: id.String(),
 	}
-	user.Account = toAccount(account)
 
 	expectedRequest := &protocol.RequestHeader{
 		Version:  1,
 		User:     user,
+		Authinfo: toAccount(account),
 		Command:  protocol.RequestCommand(100),
 		Address:  net.DomainAddress("www.example.com"),
 		Port:     net.Port(443),
@@ -120,11 +120,11 @@ func TestMuxRequest(t *testing.T) {
 	account := &vmess.Account{
 		Id: id.String(),
 	}
-	user.Account = toAccount(account)
 
 	expectedRequest := &protocol.RequestHeader{
 		Version:  1,
 		User:     user,
+		Authinfo: toAccount(account),
 		Command:  protocol.RequestCommandMux,
 		Security: protocol.SecurityType_AES128_GCM,
 		Address:  net.DomainAddress("v1.mux.cool"),
