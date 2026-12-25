@@ -81,10 +81,7 @@ func (c *Client) Process(ctx context.Context, link *buf.Link) error {
 	defer conn.Close()
 
 	user := c.user
-	account, ok := c.authinfo
-	if !ok {
-		return errors.New("connection information is not valid")
-	}
+	account := c.authinfo
 
 	sessionPolicy := c.policyManager.ForLevel(user.Level)
 	ctx, cancel := context.WithCancel(ctx)
