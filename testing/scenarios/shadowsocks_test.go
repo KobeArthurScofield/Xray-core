@@ -110,10 +110,12 @@ func TestShadowsocksAES256GCMTCP(t *testing.T) {
 	common.Must(err)
 	defer tcpServer.Close()
 
-	account := serial.ToTypedMessage(&shadowsocks.Account{
+	clientAccount := &shadowsocks.Account{
 		Password:   "shadowsocks-password",
 		CipherType: shadowsocks.CipherType_AES_256_GCM,
-	})
+	}
+
+	account := serial.ToTypedMessage(clientAccount)
 
 	serverPort := pickPort(t)
 	serverConfig := &core.Config{
@@ -202,10 +204,12 @@ func TestShadowsocksAES128GCMUDP(t *testing.T) {
 	common.Must(err)
 	defer udpServer.Close()
 
-	account := serial.ToTypedMessage(&shadowsocks.Account{
+	clientAccount := &shadowsocks.Account{
 		Password:   "shadowsocks-password",
 		CipherType: shadowsocks.CipherType_AES_128_GCM,
-	})
+	}
+
+	account := serial.ToTypedMessage(clientAccount)
 
 	serverPort := pickPort(t)
 	serverConfig := &core.Config{
