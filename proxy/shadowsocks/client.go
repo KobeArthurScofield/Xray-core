@@ -94,7 +94,7 @@ func (c *Client) Process(ctx context.Context, link *buf.Link) error {
 		Address:  destination.Address,
 		Port:     destination.Port,
 		User:     user,
-		Authinfo: c.authinfo
+		Authinfo: c.authinfo,
 	}
 	if destination.Network == net.Network_TCP {
 		request.Command = protocol.RequestCommandTCP
