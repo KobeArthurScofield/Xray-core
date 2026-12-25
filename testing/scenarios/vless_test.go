@@ -155,7 +155,7 @@ func testVlessTCP(t *testing.T, nativeMux bool) {
 					Multiplex: multiplex,
 					Address:   net.NewIPOrDomain(net.LocalHostIP),
 					Port:      uint32(outboundPort),
-					Authinfo: vless.Account{
+					Authinfo: &vless.Account{
 						Id: userID.String(),
 					},
 				}),

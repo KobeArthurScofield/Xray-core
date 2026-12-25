@@ -30,6 +30,7 @@ func TestRequestSerialization(t *testing.T) {
 	account := &vmess.Account{
 		Id: id.String(),
 	}
+	user.Account = toAccount(account)
 
 	expectedRequest := &protocol.RequestHeader{
 		Version:  1,
@@ -79,6 +80,7 @@ func TestInvalidRequest(t *testing.T) {
 	account := &vmess.Account{
 		Id: id.String(),
 	}
+	user.Account = toAccount(account)
 
 	expectedRequest := &protocol.RequestHeader{
 		Version:  1,
@@ -120,6 +122,7 @@ func TestMuxRequest(t *testing.T) {
 	account := &vmess.Account{
 		Id: id.String(),
 	}
+	user.Account = toAccount(account)
 
 	expectedRequest := &protocol.RequestHeader{
 		Version:  1,
