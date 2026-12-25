@@ -39,7 +39,7 @@ import (
 type Handler struct {
 	parent        *proxyman.Handler
 	destination   net.Destination
-	authinfo      vless.MemoryAccount
+	authinfo      *vless.MemoryAccount
 	user          *protocol.MemoryUser
 	policyManager *policy.Instance
 	encryption    *encryption.ClientInstance
@@ -75,36 +75,36 @@ func New(ctx context.Context, config *Config) (*Handler, error) {
 	handler := &Handler{
 		parent:        parent,
 		destination:   dest,
-		authinfo:      authinfo,
+		authinfo:      authinfo.(*vless.MemoryAccount),
 		user:          config.User.ToOutboundMemoryUser(),
 		policyManager: instance.Policy,
 	}
 
 	handler.ctx, handler.stop = context.WithCancel(ctx)
 
-	if a.Encryption != "" && a.Encryption != "none" {
-		s := strings.Split(a.Encryption, ".")
+	if authinfo.Encryption != "" && authinfo.Encryption != "none" {
+		s := strings.Split(authinfo.Encryption, ".")
 		var nfsPKeysBytes [][]byte
 		for _, r := range s {
 			b, _ := base64.RawURLEncoding.DecodeString(r)
 			nfsPKeysBytes = append(nfsPKeysBytes, b)
 		}
 		handler.encryption = &encryption.ClientInstance{}
-		if err := handler.encryption.Init(nfsPKeysBytes, a.XorMode, a.Seconds, a.Padding); err != nil {
+		if err := handler.encryption.Init(nfsPKeysBytes, authinfo.XorMode, authinfo.Seconds, authinfo.Padding); err != nil {
 			return nil, errors.New("failed to use encryption").Base(err)
 		}
 	}
 
-	if a.Reverse == nil {
-		handler.testpre = a.Testpre
+	if authinfo.Reverse == nil {
+		handler.testpre = authinfo.Testpre
 	} else {
 		rvsCtx := session.ContextWithInbound(ctx, &session.Inbound{
-			Tag:           a.Reverse.Tag,
+			Tag:           authinfo.Reverse.Tag,
 			Name:          "vless-reverse",
 			User:          handler.user, // TODO: email
 			CanSpliceCopy: 3,
 		})
-		if sc := a.Reverse.Sniffing; sc != nil && sc.Enabled {
+		if sc := authinfo.Reverse.Sniffing; sc != nil && sc.Enabled {
 			request, err := proxymanConfig.BuildSniffingRequest(sc)
 			if err != nil {
 				return nil, errors.New("failed to build reverse sniffing request").Base(err)

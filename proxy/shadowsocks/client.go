@@ -22,7 +22,7 @@ import (
 type Client struct {
 	parent        *proxyman.Handler
 	destination   net.Destination
-	authinfo      MemoryAccount
+	authinfo      *MemoryAccount
 	user          *protocol.MemoryUser
 	policyManager *policy.Instance
 }
@@ -42,7 +42,7 @@ func NewClient(ctx context.Context, config *ClientConfig) (*Client, error) {
 	client := &Client{
 		parent:        proxyman.FromContext(ctx),
 		destination:   dest,
-		authinfo:      authinfo,
+		authinfo:      authinfo.(*MemoryAccount),
 		user:          config.User.ToOutboundMemoryUser(),
 		policyManager: instance.Policy,
 	}
