@@ -65,26 +65,24 @@ func (v *HTTPClientConfig) Build() (proto.Message, error) {
 	if v.LegacyServers != nil {
 		return nil, errors.PrintRemovedFeatureError(`HTTP outbound "settings.servers"`, `flat "settings" ("address", "port", ... directly in "settings")`)
 	}
-	config := new(http.ClientConfig)
 
-	server := &protocol.ServerEndpoint{
+	config := &http.ClientConfig{
 		Address: v.Address.Build(),
 		Port:    uint32(v.Port),
+		User: &protocol.User{
+			Level: v.Level,
+			Email: v.Email,
+		},
 	}
+
 	if len(v.Username) > 0 {
 		account := &HTTPAccount{
 			Username: v.Username,
 			Password: v.Password,
 		}
-		user := &protocol.User{
-			Level:   v.Level,
-			Email:   v.Email,
-			Account: serial.ToTypedMessage(account.Build()),
-		}
-		server.User = user
+		config.Authinfo := account.Build()
 	}
 
-	config.Server = server
 	config.Header = make([]*http.Header, 0, 32)
 	for key, value := range v.Headers {
 		config.Header = append(config.Header, &http.Header{
@@ -92,5 +90,6 @@ func (v *HTTPClientConfig) Build() (proto.Message, error) {
 			Value: value,
 		})
 	}
+
 	return config, nil
 }

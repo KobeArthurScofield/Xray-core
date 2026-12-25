@@ -14,8 +14,8 @@ import (
 	"github.com/xtls/xray-core/common/uuid"
 	. "github.com/xtls/xray-core/core"
 	"github.com/xtls/xray-core/proxy/dokodemo"
-	"github.com/xtls/xray-core/proxy/vmess"
-	"github.com/xtls/xray-core/proxy/vmess/outbound"
+	"github.com/xtls/xray-core/proxy/vless"
+	"github.com/xtls/xray-core/proxy/vless/outbound"
 	"github.com/xtls/xray-core/testing/servers/tcp"
 	"google.golang.org/protobuf/proto"
 )
@@ -74,14 +74,11 @@ func TestXrayClose(t *testing.T) {
 		Outbound: []*OutboundHandlerConfig{
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Receiver: &protocol.ServerEndpoint{
-						Address: net.NewIPOrDomain(net.LocalHostIP),
-						Port:    uint32(0),
-						User: &protocol.User{
-							Account: serial.ToTypedMessage(&vmess.Account{
-								Id: userID.String(),
-							}),
-						},
+					Address: net.NewIPOrDomain(net.LocalHostIP),
+					Port:    uint32(0),
+					Authinfo: &vless.Account{
+						Id:         userID.String(),
+						Encryption: "none",
 					},
 				}),
 			},

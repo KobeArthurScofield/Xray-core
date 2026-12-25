@@ -28,14 +28,12 @@ func TestFreedomConfig(t *testing.T) {
 			Output: &freedom.Config{
 				DomainStrategy: internet.DomainStrategy_AS_IS,
 				DestinationOverride: &freedom.DestinationOverride{
-					Server: &protocol.ServerEndpoint{
-						Address: &net.IPOrDomain{
-							Address: &net.IPOrDomain_Ip{
-								Ip: []byte{127, 0, 0, 1},
-							},
+					Address: &net.IPOrDomain{
+						Address: &net.IPOrDomain_Ip{
+							Ip: []byte{127, 0, 0, 1},
 						},
-						Port: 3366,
 					},
+					Port: 3366,
 				},
 				UserLevel: 1,
 			},

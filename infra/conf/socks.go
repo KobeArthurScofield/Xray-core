@@ -84,23 +84,22 @@ func (v *SocksClientConfig) Build() (proto.Message, error) {
 	}
 	config := new(socks.ClientConfig)
 
-	server := &protocol.ServerEndpoint{
+	config := &socks.ClientConfig{
 		Address: v.Address.Build(),
 		Port:    uint32(v.Port),
+		User: &protocol.User{
+			Level: v.Level,
+			Email: v.Email,
+		},
 	}
+
 	if len(v.Username) > 0 {
 		account := &SocksAccount{
 			Username: v.Username,
 			Password: v.Password,
 		}
-		user := &protocol.User{
-			Level:   v.Level,
-			Email:   v.Email,
-			Account: serial.ToTypedMessage(account.Build()),
-		}
-		server.User = user
+		config.Authinfo = account.Build()
 	}
 
-	config.Server = server
 	return config, nil
 }

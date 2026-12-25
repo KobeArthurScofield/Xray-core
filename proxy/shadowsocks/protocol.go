@@ -162,8 +162,8 @@ func WriteTCPRequest(request *protocol.RequestHeader, writer io.Writer) (buf.Wri
 	return w, nil
 }
 
-func ReadTCPResponse(user *protocol.MemoryUser, reader io.Reader) (buf.Reader, error) {
-	account := user.Account.(*MemoryAccount)
+func ReadTCPResponse(authinfo *Account, reader io.Reader) (buf.Reader, error) {
+	account := authinfo.(*MemoryAccount)
 
 	hashkdf := hmac.New(sha256.New, []byte("SSBSKDF"))
 	hashkdf.Write(account.Key)

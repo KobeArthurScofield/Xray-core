@@ -38,7 +38,9 @@ import (
 // Handler is an outbound connection handler for VLess protocol.
 type Handler struct {
 	parent        *proxyman.Handler
-	server        *protocol.ServerSpec
+	destination   net.Destination
+	authinfo      *Account
+	user          *protocol.MemoryUser
 	policyManager *policy.Instance
 	encryption    *encryption.ClientInstance
 	closeReverse  func()
@@ -61,19 +63,18 @@ func New(ctx context.Context, config *Config) (*Handler, error) {
 	parent := proxyman.FromContext(ctx)
 	instance := runtime.MustFromContext(ctx)
 	streamSettings := parent.StreamSettings
-	if config.Vnext == nil {
-		return nil, errors.New(`no vnext found`)
-	}
-	server, err := protocol.NewServerSpecFromPB(config.Vnext)
+	dest, err := protocol.NewServerDestination(config.Address, config.Port)
 	if err != nil {
-		return nil, errors.New("failed to get server spec").Base(err)
+		return nil, errors.New("failed to get server destination").Base(err)
 	}
 
-	a := server.User.Account.(*vless.MemoryAccount)
+	a := config.Authinfo.(*vless.MemoryAccount)
 
 	handler := &Handler{
 		parent:        parent,
-		server:        server,
+		destination:   dest,
+		authinfo:      config.Authinfo,
+		user:          config.User.ToMemoryUser(),
 		policyManager: instance.Policy,
 	}
 
@@ -98,7 +99,7 @@ func New(ctx context.Context, config *Config) (*Handler, error) {
 		rvsCtx := session.ContextWithInbound(ctx, &session.Inbound{
 			Tag:           a.Reverse.Tag,
 			Name:          "vless-reverse",
-			User:          handler.server.User, // TODO: email
+			User:          handler.user, // TODO: email
 			CanSpliceCopy: 3,
 		})
 		if sc := a.Reverse.Sniffing; sc != nil && sc.Enabled {
@@ -152,7 +153,7 @@ func (h *Handler) Process(ctx context.Context, link *buf.Link) error {
 func (h *Handler) process(ctx context.Context, link *buf.Link, command protocol.RequestCommand) (nativeCtx context.Context, nativeLink *buf.Link, err error) {
 	native := command != 0
 	if native {
-		ob := &session.Outbound{Target: h.server.Destination}
+		ob := &session.Outbound{Target: h.destination}
 		h.parent.SetOutboundGateway(ctx, ob)
 		ctx = session.ContextWithOutbounds(ctx, []*session.Outbound{ob})
 	}
@@ -178,10 +179,10 @@ func (h *Handler) process(ctx context.Context, link *buf.Link, command protocol.
 	}
 	ob.Name = "vless"
 
-	rec := h.server
+	rec := h
 	var conn stat.Connection
 
-	account := rec.User.Account.(*vless.MemoryAccount)
+	account := rec.authinfo.(*vless.MemoryAccount)
 
 	if !native && ob.Target.Network == net.Network_UDP && ob.Target.Port == 443 && account.Flow == vless.XRV {
 		proxy.DropUDP(ctx, link.Reader)
@@ -195,10 +196,10 @@ func (h *Handler) process(ctx context.Context, link *buf.Link, command protocol.
 				go func() {
 					ctx := xctx.ContextWithID(h.ctx, session.NewID())
 					for ctx.Err() == nil {
-						ob := &session.Outbound{Target: rec.Destination}
+						ob := &session.Outbound{Target: rec.destination}
 						h.parent.SetOutboundGateway(ctx, ob)
 						dialCtx := session.ContextWithOutbounds(ctx, []*session.Outbound{ob})
-						conn, err := h.parent.Transport.Dial(dialCtx, rec.Destination)
+						conn, err := h.parent.Transport.Dial(dialCtx, rec.destination)
 						if err != nil {
 							errors.LogWarningInner(ctx, err, "pre-connect failed")
 							continue
@@ -235,7 +236,7 @@ func (h *Handler) process(ctx context.Context, link *buf.Link, command protocol.
 	if conn == nil {
 		if err := retry.ExponentialBackoff(5, 200).On(func() error {
 			var err error
-			conn, err = h.parent.Transport.Dial(ctx, rec.Destination)
+			conn, err = h.parent.Transport.Dial(ctx, rec.destination)
 			if err != nil {
 				return err
 			}
@@ -253,7 +254,7 @@ func (h *Handler) process(ctx context.Context, link *buf.Link, command protocol.
 
 	iConn := stat.TryUnwrapStatsConn(conn)
 	target := ob.Target
-	errors.LogInfo(ctx, "tunneling request to ", target, " via ", rec.Destination.NetAddr())
+	errors.LogInfo(ctx, "tunneling request to ", target, " via ", rec.destination.NetAddr())
 
 	if h.encryption != nil {
 		var err error
@@ -263,9 +264,10 @@ func (h *Handler) process(ctx context.Context, link *buf.Link, command protocol.
 	}
 
 	request := &protocol.RequestHeader{
-		Version: encoding.Version,
-		User:    rec.User,
-		Command: command,
+		Version:  encoding.Version,
+		User:     rec.user,
+		Authinfo: rec.authinfo,
+		Command:  command,
 	}
 	if !native {
 		request.Command = protocol.RequestCommandTCP

@@ -198,13 +198,11 @@ func (c *FreedomConfig) Build() (proto.Message, error) {
 			return nil, errors.New("invalid redirect port: ", c.Redirect, ": ", err).Base(err)
 		}
 		config.DestinationOverride = &freedom.DestinationOverride{
-			Server: &protocol.ServerEndpoint{
-				Port: uint32(port),
-			},
+			Port: uint32(port),
 		}
 
 		if len(host) > 0 {
-			config.DestinationOverride.Server.Address = xnet.NewIPOrDomain(xnet.ParseAddress(host))
+			config.DestinationOverride.Address = xnet.NewIPOrDomain(xnet.ParseAddress(host))
 		}
 	}
 

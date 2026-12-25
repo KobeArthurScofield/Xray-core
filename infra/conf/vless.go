@@ -260,14 +260,6 @@ func (c *VLessOutboundConfig) Build() (proto.Message, error) {
 		return nil, errors.New(`VLESS users: "flow" doesn't support "` + c.Flow + `" in this version`)
 	}
 
-	spec := &protocol.ServerEndpoint{
-		Address: c.Address.Build(),
-		Port:    uint32(c.Port),
-	}
-	user := &protocol.User{
-		Level: c.Level,
-		Email: c.Email,
-	}
 	account := &vless.Account{
 		Id:   uid.String(),
 		Flow: c.Flow,
@@ -293,10 +285,16 @@ func (c *VLessOutboundConfig) Build() (proto.Message, error) {
 	account.XorMode = enc.xorMode
 	account.Seconds = enc.seconds
 
-	user.Account = serial.ToTypedMessage(account)
-	spec.User = user
+	config := &outbound.Config{
+		Address:  c.Address.Build(),
+		Port:     uint32(c.Port),
+		Authinfo: account,
+		User: &protocol.User{
+			Level: c.Level,
+			Email: c.Email,
+		},
+	}
 
-	config.Vnext = spec
 	return config, nil
 }
 
