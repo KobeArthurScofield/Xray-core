@@ -32,7 +32,7 @@ import (
 type Handler struct {
 	parent        *proxyman.Handler
 	destination   net.Destination
-	authinfo      *Account
+	authinfo      *vmess.MemoryAccount
 	user          *protocol.MemoryUser
 	policyManager *policy.Instance
 	multiplex     *multiplex.Client
@@ -47,12 +47,16 @@ func New(ctx context.Context, config *Config) (*Handler, error) {
 	if err != nil {
 		return nil, errors.New("failed to get server destination").Base(err)
 	}
+	user, err := config.User.ToMemoryUser()
+	if err != nil {
+		return nil, errors.New("failed to get user info").Base(err)
+	}
 
 	handler := &Handler{
 		parent:        parent,
 		destination:   dest,
 		authinfo:      config.Authinfo,
-		user:          config.User.ToMemoryUser(),
+		user:          user,
 		policyManager: instance.Policy,
 	}
 	if config.Multiplex != nil {

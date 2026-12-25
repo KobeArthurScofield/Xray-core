@@ -39,8 +39,8 @@ import (
 type Handler struct {
 	parent        *proxyman.Handler
 	destination   net.Destination
-	authinfo      *Account
-	user          *protocol.MemoryUser
+	authinfo      *vless.MemoryAccount
+	user          *protocol.OutboundMemoryUser
 	policyManager *policy.Instance
 	encryption    *encryption.ClientInstance
 	closeReverse  func()
@@ -74,7 +74,7 @@ func New(ctx context.Context, config *Config) (*Handler, error) {
 		parent:        parent,
 		destination:   dest,
 		authinfo:      config.Authinfo,
-		user:          config.User.ToMemoryUser(),
+		user:          config.User.ToOutboundMemoryUser(),
 		policyManager: instance.Policy,
 	}
 

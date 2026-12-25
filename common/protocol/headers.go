@@ -50,7 +50,7 @@ type RequestHeader struct {
 	Port     net.Port
 	Address  net.Address
 	User     *MemoryUser
-	Authinfo *Account
+	Authinfo Account
 }
 
 func (h *RequestHeader) Destination() net.Destination {

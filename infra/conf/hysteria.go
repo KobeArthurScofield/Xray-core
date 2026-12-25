@@ -29,7 +29,7 @@ func (c *HysteriaClientConfig) Build() (proto.Message, error) {
 		User: &protocol.User{
 			Email: c.Email,
 			Level: c.Level,
-		}
+		},
 	}
 
 	return config, nil

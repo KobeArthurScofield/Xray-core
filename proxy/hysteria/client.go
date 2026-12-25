@@ -43,11 +43,15 @@ func NewClient(ctx context.Context, config *ClientConfig) (*Client, error) {
 	if err != nil {
 		return nil, errors.New("failed to get server destination").Base(err)
 	}
+	user, err := config.User.ToMemoryUser()
+	if err != nil {
+		return nil, errors.New("failed to get user info").Base(err)
+	}
 
 	return &Client{
 		parent:        parent,
 		destination:   dest,
-		user:          config.User.ToMemoryUser(),
+		user:          user,
 		policyManager: instance.Policy,
 	}, nil
 }
