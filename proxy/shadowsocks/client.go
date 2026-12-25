@@ -88,13 +88,14 @@ func (c *Client) Process(ctx context.Context, link *buf.Link) error {
 	defer conn.Close()
 
 	user := c.user
+	authinfo := c.authinfo
 
 	request := &protocol.RequestHeader{
 		Version:  Version,
 		Address:  destination.Address,
 		Port:     destination.Port,
 		User:     user,
-		Authinfo: c.authinfo,
+		Authinfo: authinfo,
 	}
 	if destination.Network == net.Network_TCP {
 		request.Command = protocol.RequestCommandTCP
@@ -167,7 +168,7 @@ func (c *Client) Process(ctx context.Context, link *buf.Link) error {
 		responseDone := func() error {
 			defer timer.SetTimeout(sessionPolicy.Timeouts.UplinkOnly)
 
-			user.Account = c.authinfo
+			user.Account = authinfo
 			reader := &UDPReader{
 				Reader: conn,
 				User:   user,
