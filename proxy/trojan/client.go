@@ -22,7 +22,7 @@ import (
 type Client struct {
 	parent        *proxyman.Handler
 	destination   net.Destination
-	authinfo      *MemoryAccount
+	authinfo      MemoryAccount
 	user          *protocol.MemoryUser
 	policyManager *policy.Instance
 }
@@ -81,7 +81,7 @@ func (c *Client) Process(ctx context.Context, link *buf.Link) error {
 	defer conn.Close()
 
 	user := c.user
-	account, ok := c.authinfo.(*MemoryAccount)
+	account, ok := c.authinfo
 	if !ok {
 		return errors.New("connection information is not valid")
 	}

@@ -32,7 +32,7 @@ import (
 type Handler struct {
 	parent        *proxyman.Handler
 	destination   net.Destination
-	authinfo      *vmess.MemoryAccount
+	authinfo      vmess.MemoryAccount
 	user          *protocol.MemoryUser
 	policyManager *policy.Instance
 	multiplex     *multiplex.Client

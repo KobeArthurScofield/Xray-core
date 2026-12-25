@@ -39,7 +39,7 @@ import (
 type Handler struct {
 	parent        *proxyman.Handler
 	destination   net.Destination
-	authinfo      *vless.MemoryAccount
+	authinfo      vless.MemoryAccount
 	user          *protocol.MemoryUser
 	policyManager *policy.Instance
 	encryption    *encryption.ClientInstance
@@ -71,8 +71,6 @@ func New(ctx context.Context, config *Config) (*Handler, error) {
 	if err != nil {
 		return nil, errors.New("user account for authentication is not valid").Base(err)
 	}
-
-	a := config.Authinfo.(*vless.MemoryAccount)
 
 	handler := &Handler{
 		parent:        parent,
@@ -186,7 +184,7 @@ func (h *Handler) process(ctx context.Context, link *buf.Link, command protocol.
 	rec := h
 	var conn stat.Connection
 
-	account := rec.authinfo.(*vless.MemoryAccount)
+	account := rec.authinfo
 
 	if !native && ob.Target.Network == net.Network_UDP && ob.Target.Port == 443 && account.Flow == vless.XRV {
 		proxy.DropUDP(ctx, link.Reader)

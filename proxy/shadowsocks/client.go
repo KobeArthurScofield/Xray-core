@@ -22,7 +22,7 @@ import (
 type Client struct {
 	parent        *proxyman.Handler
 	destination   net.Destination
-	authinfo      *MemoryAccount
+	authinfo      MemoryAccount
 	user          *protocol.MemoryUser
 	policyManager *policy.Instance
 }
@@ -36,7 +36,7 @@ func NewClient(ctx context.Context, config *ClientConfig) (*Client, error) {
 	}
 	authinfo, err := config.Authinfo.AsAccount()
 	if err != nil {
-		return errors.New("user account for authentication is not valid").Base(err)
+		return nil, errors.New("user account for authentication is not valid").Base(err)
 	}
 
 	client := &Client{
@@ -100,7 +100,7 @@ func (c *Client) Process(ctx context.Context, link *buf.Link) error {
 	}
 
 	user := c.user
-	_, ok := c.authinfo.(*MemoryAccount)
+	_, ok := c.authinfo
 	if !ok {
 		return errors.New("user account for authentication is not valid")
 	}
@@ -133,7 +133,7 @@ func (c *Client) Process(ctx context.Context, link *buf.Link) error {
 		responseDone := func() error {
 			defer timer.SetTimeout(sessionPolicy.Timeouts.UplinkOnly)
 
-			responseReader, err := ReadTCPResponse(authinfo, conn)
+			responseReader, err := ReadTCPResponse(request.authinfo, conn)
 			if err != nil {
 				return err
 			}
