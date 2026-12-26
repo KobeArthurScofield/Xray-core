@@ -92,15 +92,6 @@ func TestInvalidRequest(t *testing.T) {
 	}
 	sourceAddons := &Addons{}
 
-	expectedRequest := &protocol.RequestHeader{
-		Version: Version,
-		User:    user,
-		Command: protocol.RequestCommand(100),
-		Address: net.DomainAddress("www.example.com"),
-		Port:    net.Port(443),
-	}
-	expectedAddons := &Addons{}
-
 	buffer := buf.StackNew()
 	common.Must(EncodeRequestHeader(&buffer, sourceRequest, sourceAddons))
 
