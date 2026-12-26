@@ -101,7 +101,7 @@ func New(ctx context.Context, config *Config) (*Handler, error) {
 		handler.testpre = a.Testpre
 	} else {
 		inboundUser := handler.user
-		inboundUser.Account = authinfo
+		inboundUser.Account = authinfo.(*vless.MemoryAccount)
 		rvsCtx := session.ContextWithInbound(ctx, &session.Inbound{
 			Tag:           a.Reverse.Tag,
 			Name:          "vless-reverse",
@@ -188,6 +188,7 @@ func (h *Handler) process(ctx context.Context, link *buf.Link, command protocol.
 	rec := h
 	var conn stat.Connection
 
+	user := rec.user
 	account := rec.authinfo
 
 	if !native && ob.Target.Network == net.Network_UDP && ob.Target.Port == 443 && account.Flow == vless.XRV {
@@ -271,8 +272,8 @@ func (h *Handler) process(ctx context.Context, link *buf.Link, command protocol.
 
 	request := &protocol.RequestHeader{
 		Version:  encoding.Version,
-		User:     rec.user,
-		Authinfo: rec.authinfo,
+		User:     user,
+		Authinfo: account,
 		Command:  command,
 	}
 	if !native {
