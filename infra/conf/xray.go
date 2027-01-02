@@ -253,15 +253,14 @@ func validateXDrive(ts proto.Message, ss *internet.StreamConfig, pl *net.PortLis
 	}
 	switch c := ts.(type) {
 	case *outbound.Config:
-		account := c.Authinfo
-		if account.Flow != "" {
+		if c.Flow != "" {
 			return errors.New(`the xdrive transport doesn't support VLESS "flow"`)
 		}
-		if account.Encryption == "none" {
+		if c.Encryption == "none" {
 			return errors.New(`the xdrive transport needs VLESS "encryption", run "xray vlessenc" to get one`)
 		}
 		// Reverse opens its own multiplexed connection.
-		if account.Reverse == nil {
+		if c.Reverse == nil {
 			if c.Multiplex == nil {
 				c.Multiplex = &vless.Multiplex{MaxInnerConns: 128}
 			}
@@ -269,7 +268,7 @@ func validateXDrive(ts proto.Message, ss *internet.StreamConfig, pl *net.PortLis
 				return errors.New(`the xdrive transport does not support "xudpProxyUDP443":"skip"`)
 			}
 		}
-		if account.Testpre != 0 {
+		if c.Testpre != 0 {
 			return errors.New(`the xdrive transport doesn't support VLESS "testpre"`)
 		}
 	case *inbound.Config:

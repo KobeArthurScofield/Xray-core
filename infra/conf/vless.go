@@ -81,10 +81,6 @@ func (c *VLessInboundConfig) Build() (proto.Message, error) {
 			account.Testseed = c.Testseed
 		}
 
-		if account.Encryption != "" {
-			return errors.New(`VLESS users: "encryption" should not be in inbound settings`)
-		}
-
 		if account.Reverse != nil {
 			if account.Reverse.Tag == "" {
 				return errors.New(`VLESS users: "tag" can't be empty for "reverse"`)
@@ -260,7 +256,7 @@ func (c *VLessOutboundConfig) Build() (proto.Message, error) {
 		return nil, errors.New(`VLESS users: "flow" doesn't support "` + c.Flow + `" in this version`)
 	}
 
-	enc, err := parseVLESSEncryption(account.Encryption, true)
+	enc, err := parseVLESSEncryption(c.Encryption, true)
 	if err != nil {
 		return nil, err
 	}

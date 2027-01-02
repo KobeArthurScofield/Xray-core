@@ -2,7 +2,6 @@ package conf
 
 import (
 	"encoding/json"
-	"strings"
 
 	"github.com/xtls/xray-core/common/errors"
 	"github.com/xtls/xray-core/common/protocol"
@@ -23,12 +22,8 @@ type VMessAccount struct {
 
 // Build implements Buildable
 func (a *VMessAccount) Build() *vmess.Account {
-	var st vmess.SecurityType
-	st := vmess.GetVMessSecurityFromString(a.Security)
 	return &vmess.Account{
-		Id:               a.ID,
-		SecuritySettings: st,
-		TestsEnabled:     a.Experiments,
+		Id: a.ID,
 	}
 }
 
