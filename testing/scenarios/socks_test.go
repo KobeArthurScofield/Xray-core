@@ -76,10 +76,8 @@ func TestSocksBridgeTCP(t *testing.T) {
 				ProxySettings: serial.ToTypedMessage(&socks.ClientConfig{
 					Address: net.NewIPOrDomain(net.LocalHostIP),
 					Port:    uint32(serverPort),
-					Authinfo: &socks.Account{
-						Username: "Test Account",
-						Password: "Test Password",
-					},
+					Username: "Test Account",
+					Password: "Test Password",
 				}),
 			},
 		},
@@ -150,10 +148,8 @@ func TestSocksWithHttpRequest(t *testing.T) {
 				ProxySettings: serial.ToTypedMessage(&http.ClientConfig{
 					Address: net.NewIPOrDomain(net.LocalHostIP),
 					Port:    uint32(serverPort),
-					Authinfo: &http.Account{
-						Username: "Test Account",
-						Password: "Test Password",
-					},
+					Username: "Test Account",
+					Password: "Test Password",
 				}),
 			},
 		},
@@ -250,10 +246,8 @@ func TestSocksBridageUDP(t *testing.T) {
 				ProxySettings: serial.ToTypedMessage(&socks.ClientConfig{
 					Address: net.NewIPOrDomain(net.LocalHostIP),
 					Port:    uint32(serverPort),
-					Authinfo: &socks.Account{
-						Username: "Test Account",
-						Password: "Test Password",
-					},
+					Username: "Test Account",
+					Password: "Test Password",
 				}),
 			},
 		},

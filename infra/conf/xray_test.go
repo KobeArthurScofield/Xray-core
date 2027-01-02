@@ -144,9 +144,6 @@ func TestXrayConfig(t *testing.T) {
 									Level: 0,
 									Account: serial.ToTypedMessage(&vmess.Account{
 										Id: "0cdf8a45-303d-4fed-9780-29aa7f54175e",
-										SecuritySettings: &vmess.SecurityConfig{
-											Type: vmess.SecurityType_AES128_GCM,
-										},
 									}),
 								},
 							},

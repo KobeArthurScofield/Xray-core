@@ -946,8 +946,7 @@ func TestVMessGCMLengthAuthPlusNoTerminationSignal(t *testing.T) {
 					User: []*protocol.User{
 						{
 							Account: serial.ToTypedMessage(&vmess.Account{
-								Id:           userID.String(),
-								TestsEnabled: "AuthenticatedLength|NoTerminationSignal",
+								Id: userID.String(),
 							}),
 						},
 					},

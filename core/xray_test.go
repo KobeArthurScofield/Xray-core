@@ -13,7 +13,6 @@ import (
 	"github.com/xtls/xray-core/common/uuid"
 	. "github.com/xtls/xray-core/core"
 	"github.com/xtls/xray-core/proxy/dokodemo"
-	"github.com/xtls/xray-core/proxy/vless"
 	"github.com/xtls/xray-core/proxy/vless/outbound"
 	"github.com/xtls/xray-core/testing/servers/tcp"
 	"google.golang.org/protobuf/proto"

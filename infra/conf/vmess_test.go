@@ -75,9 +75,6 @@ func TestVMessInbound(t *testing.T) {
 						Email: "love@example.com",
 						Account: serial.ToTypedMessage(&vmess.Account{
 							Id: "27848739-7e62-4138-9fd3-098a63964b6b",
-							SecuritySettings: &vmess.SecurityConfig{
-								Type: vmess.SecurityType_AES128_GCM,
-							},
 						}),
 					},
 				},

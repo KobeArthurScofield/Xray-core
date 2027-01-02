@@ -39,7 +39,6 @@ func TestRequestSerialization(t *testing.T) {
 		Command:  protocol.RequestCommandTCP,
 		Address:  net.DomainAddress("www.example.com"),
 		Port:     net.Port(443),
-		Security: vmess.SecurityType_AES128_GCM,
 	}
 
 	expectedRequest := &protocol.RequestHeader{
@@ -48,7 +47,6 @@ func TestRequestSerialization(t *testing.T) {
 		Command:  protocol.RequestCommandTCP,
 		Address:  net.DomainAddress("www.example.com"),
 		Port:     net.Port(443),
-		Security: vmess.SecurityType_AES128_GCM,
 	}
 
 	buffer := buf.New()
@@ -98,7 +96,6 @@ func TestInvalidRequest(t *testing.T) {
 		Command:  protocol.RequestCommand(100),
 		Address:  net.DomainAddress("www.example.com"),
 		Port:     net.Port(443),
-		Security: vmess.SecurityType_AES128_GCM,
 	}
 
 	buffer := buf.New()
@@ -138,7 +135,6 @@ func TestMuxRequest(t *testing.T) {
 		User:     user,
 		Authinfo: toAccount(account),
 		Command:  protocol.RequestCommandMux,
-		Security: vmess.SecurityType_AES128_GCM,
 		Address:  net.DomainAddress("v1.mux.cool"),
 	}
 
@@ -146,7 +142,6 @@ func TestMuxRequest(t *testing.T) {
 		Version:  1,
 		User:     user,
 		Command:  protocol.RequestCommandMux,
-		Security: vmess.SecurityType_AES128_GCM,
 		Address:  net.DomainAddress("v1.mux.cool"),
 	}
 
