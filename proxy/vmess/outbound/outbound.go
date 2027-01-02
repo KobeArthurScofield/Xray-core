@@ -138,10 +138,10 @@ func (h *Handler) process(ctx context.Context, link *buf.Link, command protocol.
 		request.Command = protocol.RequestCommandUDP
 	}
 
-	if request.Authinfo.Security == vmess.SecurityType_AES128_GCM || request.Authinfo.Security == vmess.SecurityType_CHACHA20_POLY1305 {
+	if request.Authinfo.(*vmess.MemoryAccount).Security == vmess.SecurityType_AES128_GCM || request.Authinfo.(*vmess.MemoryAccount).Security == vmess.SecurityType_CHACHA20_POLY1305 {
 		request.Option.Set(encoding.RequestOptionChunkMasking)
 	}
-	if shouldEnablePadding(request.Authinfo.Security) && request.Option.Has(encoding.RequestOptionChunkMasking) {
+	if shouldEnablePadding(request.Authinfo.(*vmess.MemoryAccount).Security) && request.Option.Has(encoding.RequestOptionChunkMasking) {
 		request.Option.Set(encoding.RequestOptionGlobalPadding)
 	}
 
@@ -242,7 +242,7 @@ func (h *Handler) process(ctx context.Context, link *buf.Link, command protocol.
 
 var enablePadding atomic.Bool
 
-func shouldEnablePadding(s protocol.SecurityType) bool {
+func shouldEnablePadding(s vmess.SecurityType) bool {
 	return enablePadding.Load() || s == vmess.SecurityType_AES128_GCM || s == vmess.SecurityType_CHACHA20_POLY1305 || s == vmess.SecurityType_AUTO
 }
 

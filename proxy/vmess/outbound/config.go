@@ -9,7 +9,7 @@ import (
 	"github.com/xtls/xray-core/proxy/vmess"
 )
 
-func AuthFromConfig(uid string, sec vmess.SecurityConfig, tests string) (*vmess.MemoryAccount, error) {
+func AuthFromConfig(uid string, sec *vmess.SecurityConfig, tests string) (*vmess.MemoryAccount, error) {
 	id, err := uuid.ParseString(uid)
 	if err != nil {
 		return nil, errors.New("failed to parse ID").Base(err)
