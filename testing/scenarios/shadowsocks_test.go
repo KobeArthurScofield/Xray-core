@@ -29,8 +29,8 @@ func TestShadowsocksChaCha20Poly1305TCP(t *testing.T) {
 	common.Must(err)
 	defer tcpServer.Close()
 
-	password := "shadowsocks-password",
-	cipherType := shadowsocks.CipherType_CHACHA20_POLY1305,
+	password := "shadowsocks-password"
+	cipherType := shadowsocks.CipherType_CHACHA20_POLY1305
 
 	account := serial.ToTypedMessage(&shadowsocks.Account{
 		Password:   password,
@@ -112,8 +112,8 @@ func TestShadowsocksAES256GCMTCP(t *testing.T) {
 	common.Must(err)
 	defer tcpServer.Close()
 
-	password := "shadowsocks-password",
-	cipherType := shadowsocks.CipherType_AES_256_GCM,
+	password := "shadowsocks-password"
+	cipherType := shadowsocks.CipherType_AES_256_GCM
 
 	account := serial.ToTypedMessage(&shadowsocks.Account{
 		Password:   password,
@@ -208,8 +208,8 @@ func TestShadowsocksAES128GCMUDP(t *testing.T) {
 	common.Must(err)
 	defer udpServer.Close()
 
-	password := "shadowsocks-password",
-	cipherType := shadowsocks.CipherType_AES_128_GCM,
+	password := "shadowsocks-password"
+	cipherType := shadowsocks.CipherType_AES_128_GCM
 
 	account := serial.ToTypedMessage(&shadowsocks.Account{
 		Password:   password,
