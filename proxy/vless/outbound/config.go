@@ -7,7 +7,7 @@ import (
 	"github.com/xtls/xray-core/proxy/vless"
 )
 
-func AuthFromConfig(uid string, flow string, encryption string, xorMode uint32, seconds uint32, padding string, reverse vless.Reverse, testpre uint32, testseed *uint32[]) (vless.MemoryAccount, error) {
+func AuthFromConfig(uid string, flow string, encryption string, xorMode uint32, seconds uint32, padding string, reverse vless.Reverse, testpre uint32, testseed *[]uint32) (*vless.MemoryAccount, error) {
 	id, err := uuid.ParseString(uid)
 	if err != nil {
 		return nil, errors.New("failed to parse ID").Base(err)

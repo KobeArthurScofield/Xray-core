@@ -75,5 +75,5 @@ func GetVMessSecurityFromString(sec string) SecurityConfig {
 	}
 	return &SecurityConfig{
 		Type: secType,
-	},
+	}
 }

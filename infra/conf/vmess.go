@@ -125,7 +125,7 @@ func (c *VMessOutboundConfig) Build() (proto.Message, error) {
 		Address:          c.Address.Build(),
 		Port:             uint32(c.Port),
 		Id:               uid.String(),
-		SecuritySettings: vmess.GetVMessSecurityFromString(c.Security)
+		SecuritySettings: vmess.GetVMessSecurityFromString(c.Security),
 		TestsEnabled:     c.Experiments,
 		Multiplex:        multiplex,
 		User: &protocol.User{

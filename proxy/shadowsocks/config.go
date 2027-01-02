@@ -186,7 +186,7 @@ func hkdfSHA1(secret, salt, outKey []byte) {
 	common.Must2(io.ReadFull(r, outKey))
 }
 
-func AuthFromConfig(ciphertype CipherType, password string) (MemoryAccount, error) {
+func AuthFromConfig(ciphertype CipherType, password string) (*MemoryAccount, error) {
 	cipher, err := GetCipherFromType(ciphertype)
 	if err != nil {
 		return nil, errors.New("failed to get cipher").Base(err)

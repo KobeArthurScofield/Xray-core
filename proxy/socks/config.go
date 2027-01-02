@@ -32,7 +32,7 @@ func (c *ServerConfig) HasAccount(username, password string) bool {
 	return storedPassed == password
 }
 
-func AuthFromConfig(username string, password string) (Account, error) {
+func AuthFromConfig(username string, password string) (*Account, error) {
 	if len(username) > 0 {
 		return &Account{
 			Username: username,

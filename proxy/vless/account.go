@@ -17,11 +17,11 @@ func (a *Account) AsAccount() (protocol.Account, error) {
 		return nil, errors.New("failed to parse ID").Base(err)
 	}
 	return &MemoryAccount{
-		ID:         protocol.NewID(id),
-		Flow:       a.Flow,       // needs parser here?
-		Reverse:    a.Reverse,
-		Testpre:    a.Testpre,
-		Testseed:   a.Testseed,
+		ID:       protocol.NewID(id),
+		Flow:     a.Flow,       // needs parser here?
+		Reverse:  a.Reverse,
+		Testpre:  a.Testpre,
+		Testseed: a.Testseed,
 	}, nil
 }
 
@@ -57,11 +57,11 @@ func (a *MemoryAccount) Equals(account protocol.Account) bool {
 
 func (a *MemoryAccount) ToProto() proto.Message {
 	return &Account{
-		Id:         a.ID.String(),
-		Flow:       a.Flow,
-		Reverse:    a.Reverse,
-		Testpre:    a.Testpre,
-		Testseed:   a.Testseed,
+		Id:       a.ID.String(),
+		Flow:     a.Flow,
+		Reverse:  a.Reverse,
+		Testpre:  a.Testpre,
+		Testseed: a.Testseed,
 	}
 }
 

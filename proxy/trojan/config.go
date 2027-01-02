@@ -62,7 +62,7 @@ func hexString(data []byte) string {
 	return str
 }
 
-func AuthFromConfig(password string) (MemoryAccount, error) {
+func AuthFromConfig(password string) (*MemoryAccount, error) {
 	if len(password) <= 0 {
 		return nil, errors.New("invalid password")
 	}
