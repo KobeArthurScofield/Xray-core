@@ -111,9 +111,9 @@ func NewServerSession(validator *vmess.TimedUserValidator, sessionHistory *Sessi
 	}
 }
 
-func parseSecurityType(b byte) protocol.SecurityType {
-	if _, f := protocol.SecurityType_name[int32(b)]; f {
-		st := protocol.SecurityType(b)
+func parseSecurityType(b byte) vmess.SecurityType {
+	if _, f := vmess.SecurityType_name[int32(b)]; f {
+		st := vmess.SecurityType(b)
 		// For backward compatibility.
 		if st == vmess.SecurityType_UNKNOWN {
 			st = vmess.SecurityType_AUTO

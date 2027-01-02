@@ -73,7 +73,7 @@ func (c *ClientSession) EncodeRequestHeader(header *protocol.RequestHeader, writ
 	common.Must(buffer.WriteByte(byte(header.Option)))
 
 	paddingLen := dice.Roll(16)
-	security := byte(paddingLen<<4) | byte(header.Security)
+	security := byte(paddingLen<<4) | byte(header.Authinfo.(*vmess.MemoryAccount).Security)
 	common.Must2(buffer.Write([]byte{security, byte(0), byte(header.Command)}))
 
 	if header.Command != protocol.RequestCommandMux {
@@ -115,7 +115,7 @@ func (c *ClientSession) EncodeRequestBody(request *protocol.RequestHeader, write
 		}
 	}
 
-	switch request.Authinfo.Security {
+	switch request.Authinfo.(*vmess.MemoryAccount).Security {
 	case vmess.SecurityType_AES128_GCM:
 		aead := crypto.NewAesGcm(c.requestBodyKey[:])
 		auth := &crypto.AEADAuthenticator{
@@ -252,7 +252,7 @@ func (c *ClientSession) DecodeResponseBody(request *protocol.RequestHeader, read
 		}
 	}
 
-	switch request.Authinfo.Security {
+	switch request.Authinfo.(*vmess.MemoryAccount).Security {
 	case vmess.SecurityType_AES128_GCM:
 		aead := crypto.NewAesGcm(c.responseBodyKey[:])
 
