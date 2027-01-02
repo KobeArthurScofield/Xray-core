@@ -32,3 +32,13 @@ func (sc *ServerConfig) HasAccount(username, password string) bool {
 	}
 	return p == password
 }
+
+func AuthFromConfig(username string, password string) (Account, error) {
+	if len(username) > 0 {
+		return &Account{
+			Username: username,
+			Password: password,
+		}, nil
+	}
+	return nil, nil
+}

@@ -16,7 +16,7 @@ type MemoryAccount struct {
 	// ID is the main ID of the account.
 	ID *protocol.ID
 	// Security type of the account. Used for client connections.
-	Security protocol.SecurityType
+	Security SecurityType
 
 	AuthenticatedLengthExperiment bool
 	NoTerminationSignal           bool
@@ -35,17 +35,8 @@ func (a *MemoryAccount) Equals(account protocol.Account) bool {
 }
 
 func (a *MemoryAccount) ToProto() proto.Message {
-	test := ""
-	if a.AuthenticatedLengthExperiment {
-		test = "AuthenticatedLength|"
-	}
-	if a.NoTerminationSignal {
-		test = test + "NoTerminationSignal"
-	}
 	return &Account{
-		Id:               a.ID.String(),
-		TestsEnabled:     test,
-		SecuritySettings: &protocol.SecurityConfig{Type: a.Security},
+		Id: a.ID.String(),
 	}
 }
 
@@ -56,17 +47,33 @@ func (a *Account) AsAccount() (protocol.Account, error) {
 		return nil, errors.New("failed to parse ID").Base(err)
 	}
 	protoID := protocol.NewID(id)
-	var AuthenticatedLength, NoTerminationSignal bool
-	if strings.Contains(a.TestsEnabled, "AuthenticatedLength") {
-		AuthenticatedLength = true
-	}
-	if strings.Contains(a.TestsEnabled, "NoTerminationSignal") {
-		NoTerminationSignal = true
-	}
 	return &MemoryAccount{
-		ID:                            protoID,
-		Security:                      a.SecuritySettings.GetSecurityType(),
-		AuthenticatedLengthExperiment: AuthenticatedLength,
-		NoTerminationSignal:           NoTerminationSignal,
+		ID: protoID,
 	}, nil
+}
+
+func (sc *SecurityConfig) GetSecurityType() SecurityType {
+	if sc == nil || sc.Type == SecurityType_AUTO {
+		if protocol.HasAESGCMHardwareSupport {
+			return SecurityType_AES128_GCM
+		}
+		return SecurityType_CHACHA20_POLY1305
+	}
+	return sc.Type
+}
+
+func GetVMessSecurityFromString(sec string) SecurityConfig {
+	switch strings.ToLower(sec) {
+	case "aes-128-gcm":
+		secType = SecurityType_AES128_GCM
+	case "chacha20-poly1305":
+		secType = SecurityType_CHACHA20_POLY1305
+	case "auto":
+		secType = SecurityType_AUTO
+	default:
+		secType = SecurityType_AUTO
+	}
+	return &SecurityConfig{
+		Type: secType,
+	},
 }

@@ -67,22 +67,22 @@ func New(ctx context.Context, config *Config) (*Handler, error) {
 	if err != nil {
 		return nil, errors.New("failed to get server destination").Base(err)
 	}
-	authinfo, err := config.Authinfo.AsAccount()
+	authinfo, err := AuthFromConfig(config.Id, config.Flow, config.Encryption, config.XorMode, config.Seconds, config.Padding, config.Reverse, config.Testpre, config.Testseed)
 	if err != nil {
-		return nil, errors.New("user account for authentication is not valid").Base(err)
+		return nil, errors.New("information for authentication is not valid").Base(err)
 	}
 
 	handler := &Handler{
 		parent:        parent,
 		destination:   dest,
-		authinfo:      authinfo.(*vless.MemoryAccount),
+		authinfo:      authinfo,
 		user:          config.User.ToOutboundMemoryUser(),
 		policyManager: instance.Policy,
 	}
 
 	handler.ctx, handler.stop = context.WithCancel(ctx)
 
-	a := authinfo.(*vless.MemoryAccount)
+	a := authinfo
 
 	if a.Encryption != "" && a.Encryption != "none" {
 		s := strings.Split(a.Encryption, ".")

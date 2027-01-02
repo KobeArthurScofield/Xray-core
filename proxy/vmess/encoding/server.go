@@ -115,12 +115,12 @@ func parseSecurityType(b byte) protocol.SecurityType {
 	if _, f := protocol.SecurityType_name[int32(b)]; f {
 		st := protocol.SecurityType(b)
 		// For backward compatibility.
-		if st == protocol.SecurityType_UNKNOWN {
-			st = protocol.SecurityType_AUTO
+		if st == vmess.SecurityType_UNKNOWN {
+			st = vmess.SecurityType_AUTO
 		}
 		return st
 	}
-	return protocol.SecurityType_UNKNOWN
+	return vmess.SecurityType_UNKNOWN
 }
 
 // DecodeRequestHeader decodes and returns (if successful) a RequestHeader from an input stream.
@@ -239,7 +239,7 @@ func (s *ServerSession) DecodeRequestHeader(reader io.Reader, isDrain bool) (*pr
 		return nil, errors.New("invalid remote address")
 	}
 
-	if request.Security == protocol.SecurityType_UNKNOWN || request.Security == protocol.SecurityType_AUTO {
+	if request.Security == vmess.SecurityType_UNKNOWN || request.Security == vmess.SecurityType_AUTO {
 		return nil, errors.New("unknown security type: ", request.Security)
 	}
 
@@ -249,11 +249,11 @@ func (s *ServerSession) DecodeRequestHeader(reader io.Reader, isDrain bool) (*pr
 // DecodeRequestBody returns Reader from which caller can fetch decrypted body.
 func (s *ServerSession) DecodeRequestBody(request *protocol.RequestHeader, reader io.Reader) (buf.Reader, error) {
 	var sizeParser crypto.ChunkSizeDecoder = crypto.PlainChunkSizeParser{}
-	if request.Option.Has(protocol.RequestOptionChunkMasking) {
+	if request.Option.Has(RequestOptionChunkMasking) {
 		sizeParser = NewShakeSizeParser(s.requestBodyIV[:])
 	}
 	var padding crypto.PaddingLengthGenerator
-	if request.Option.Has(protocol.RequestOptionGlobalPadding) {
+	if request.Option.Has(RequestOptionGlobalPadding) {
 		var ok bool
 		padding, ok = sizeParser.(crypto.PaddingLengthGenerator)
 		if !ok {
@@ -262,14 +262,14 @@ func (s *ServerSession) DecodeRequestBody(request *protocol.RequestHeader, reade
 	}
 
 	switch request.Security {
-	case protocol.SecurityType_AES128_GCM:
+	case vmess.SecurityType_AES128_GCM:
 		aead := crypto.NewAesGcm(s.requestBodyKey[:])
 		auth := &crypto.AEADAuthenticator{
 			AEAD:                    aead,
 			NonceGenerator:          GenerateChunkNonce(s.requestBodyIV[:], uint32(aead.NonceSize())),
 			AdditionalDataGenerator: crypto.GenerateEmptyBytes(),
 		}
-		if request.Option.Has(protocol.RequestOptionAuthenticatedLength) {
+		if request.Option.Has(RequestOptionAuthenticatedLength) {
 			AuthenticatedLengthKey := vmessaead.KDF16(s.requestBodyKey[:], "auth_len")
 			AuthenticatedLengthKeyAEAD := crypto.NewAesGcm(AuthenticatedLengthKey)
 
@@ -282,7 +282,7 @@ func (s *ServerSession) DecodeRequestBody(request *protocol.RequestHeader, reade
 		}
 		return crypto.NewAuthenticationReader(auth, sizeParser, reader, request.Command.TransferType(), padding), nil
 
-	case protocol.SecurityType_CHACHA20_POLY1305:
+	case vmess.SecurityType_CHACHA20_POLY1305:
 		aead, _ := chacha20poly1305.New(GenerateChacha20Poly1305Key(s.requestBodyKey[:]))
 
 		auth := &crypto.AEADAuthenticator{
@@ -290,7 +290,7 @@ func (s *ServerSession) DecodeRequestBody(request *protocol.RequestHeader, reade
 			NonceGenerator:          GenerateChunkNonce(s.requestBodyIV[:], uint32(aead.NonceSize())),
 			AdditionalDataGenerator: crypto.GenerateEmptyBytes(),
 		}
-		if request.Option.Has(protocol.RequestOptionAuthenticatedLength) {
+		if request.Option.Has(RequestOptionAuthenticatedLength) {
 			AuthenticatedLengthKey := vmessaead.KDF16(s.requestBodyKey[:], "auth_len")
 			AuthenticatedLengthKeyAEAD, err := chacha20poly1305.New(GenerateChacha20Poly1305Key(AuthenticatedLengthKey))
 			common.Must(err)
@@ -356,11 +356,11 @@ func (s *ServerSession) EncodeResponseHeader(header *protocol.ResponseHeader, wr
 // EncodeResponseBody returns a Writer that auto-encrypt content written by caller.
 func (s *ServerSession) EncodeResponseBody(request *protocol.RequestHeader, writer io.Writer) (buf.Writer, error) {
 	var sizeParser crypto.ChunkSizeEncoder = crypto.PlainChunkSizeParser{}
-	if request.Option.Has(protocol.RequestOptionChunkMasking) {
+	if request.Option.Has(RequestOptionChunkMasking) {
 		sizeParser = NewShakeSizeParser(s.responseBodyIV[:])
 	}
 	var padding crypto.PaddingLengthGenerator
-	if request.Option.Has(protocol.RequestOptionGlobalPadding) {
+	if request.Option.Has(RequestOptionGlobalPadding) {
 		var ok bool
 		padding, ok = sizeParser.(crypto.PaddingLengthGenerator)
 		if !ok {
@@ -369,14 +369,14 @@ func (s *ServerSession) EncodeResponseBody(request *protocol.RequestHeader, writ
 	}
 
 	switch request.Security {
-	case protocol.SecurityType_AES128_GCM:
+	case vmess.SecurityType_AES128_GCM:
 		aead := crypto.NewAesGcm(s.responseBodyKey[:])
 		auth := &crypto.AEADAuthenticator{
 			AEAD:                    aead,
 			NonceGenerator:          GenerateChunkNonce(s.responseBodyIV[:], uint32(aead.NonceSize())),
 			AdditionalDataGenerator: crypto.GenerateEmptyBytes(),
 		}
-		if request.Option.Has(protocol.RequestOptionAuthenticatedLength) {
+		if request.Option.Has(RequestOptionAuthenticatedLength) {
 			AuthenticatedLengthKey := vmessaead.KDF16(s.requestBodyKey[:], "auth_len")
 			AuthenticatedLengthKeyAEAD := crypto.NewAesGcm(AuthenticatedLengthKey)
 
@@ -389,7 +389,7 @@ func (s *ServerSession) EncodeResponseBody(request *protocol.RequestHeader, writ
 		}
 		return crypto.NewAuthenticationWriter(auth, sizeParser, writer, request.Command.TransferType(), padding), nil
 
-	case protocol.SecurityType_CHACHA20_POLY1305:
+	case vmess.SecurityType_CHACHA20_POLY1305:
 		aead, _ := chacha20poly1305.New(GenerateChacha20Poly1305Key(s.responseBodyKey[:]))
 
 		auth := &crypto.AEADAuthenticator{
@@ -397,7 +397,7 @@ func (s *ServerSession) EncodeResponseBody(request *protocol.RequestHeader, writ
 			NonceGenerator:          GenerateChunkNonce(s.responseBodyIV[:], uint32(aead.NonceSize())),
 			AdditionalDataGenerator: crypto.GenerateEmptyBytes(),
 		}
-		if request.Option.Has(protocol.RequestOptionAuthenticatedLength) {
+		if request.Option.Has(RequestOptionAuthenticatedLength) {
 			AuthenticatedLengthKey := vmessaead.KDF16(s.requestBodyKey[:], "auth_len")
 			AuthenticatedLengthKeyAEAD, err := chacha20poly1305.New(GenerateChacha20Poly1305Key(AuthenticatedLengthKey))
 			common.Must(err)

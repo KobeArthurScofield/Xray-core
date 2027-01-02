@@ -34,7 +34,7 @@ func NewClient(ctx context.Context, config *ClientConfig) (*Client, error) {
 	if err != nil {
 		return nil, errors.New("failed to get server destination").Base(err)
 	}
-	authinfo, err := config.Authinfo.AsAccount()
+	authinfo, err := AuthFromConfig(config.Password)
 	if err != nil {
 		return nil, errors.New("user account for authentication is not valid").Base(err)
 	}
@@ -42,7 +42,7 @@ func NewClient(ctx context.Context, config *ClientConfig) (*Client, error) {
 	client := &Client{
 		parent:        proxyman.FromContext(ctx),
 		destination:   dest,
-		authinfo:      authinfo.(*MemoryAccount),
+		authinfo:      authinfo,
 		user:          config.User.ToOutboundMemoryUser(),
 		policyManager: instance.Policy,
 	}

@@ -73,12 +73,10 @@ func TestXrayClose(t *testing.T) {
 		Outbound: []*OutboundHandlerConfig{
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(0),
-					Authinfo: &vless.Account{
-						Id:         userID.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(0),
+					Id:         userID.String(),
+					Encryption: "none",
 				}),
 			},
 		},

@@ -19,10 +19,6 @@ func (a *Account) AsAccount() (protocol.Account, error) {
 	return &MemoryAccount{
 		ID:         protocol.NewID(id),
 		Flow:       a.Flow,       // needs parser here?
-		Encryption: a.Encryption, // needs parser here?
-		XorMode:    a.XorMode,
-		Seconds:    a.Seconds,
-		Padding:    a.Padding,
 		Reverse:    a.Reverse,
 		Testpre:    a.Testpre,
 		Testseed:   a.Testseed,
@@ -63,10 +59,6 @@ func (a *MemoryAccount) ToProto() proto.Message {
 	return &Account{
 		Id:         a.ID.String(),
 		Flow:       a.Flow,
-		Encryption: a.Encryption,
-		XorMode:    a.XorMode,
-		Seconds:    a.Seconds,
-		Padding:    a.Padding,
 		Reverse:    a.Reverse,
 		Testpre:    a.Testpre,
 		Testseed:   a.Testseed,

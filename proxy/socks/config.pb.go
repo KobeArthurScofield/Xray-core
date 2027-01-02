@@ -208,7 +208,8 @@ type ClientConfig struct {
 	Address       *net.IPOrDomain        `protobuf:"bytes,1,opt,name=address,proto3" json:"address,omitempty"`
 	Port          uint32                 `protobuf:"varint,2,opt,name=port,proto3" json:"port,omitempty"`
 	User          *protocol.User         `protobuf:"bytes,3,opt,name=user,proto3" json:"user,omitempty"`
-	Authinfo      *Account               `protobuf:"bytes,4,opt,name=authinfo,proto3" json:"authinfo,omitempty"`
+	Username      string                 `protobuf:"bytes,4,opt,name=username,proto3" json:"username,omitempty"`
+	Password      string                 `protobuf:"bytes,5,opt,name=password,proto3" json:"password,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -264,11 +265,18 @@ func (x *ClientConfig) GetUser() *protocol.User {
 	return nil
 }
 
-func (x *ClientConfig) GetAuthinfo() *Account {
+func (x *ClientConfig) GetUsername() string {
 	if x != nil {
-		return x.Authinfo
+		return x.Username
 	}
-	return nil
+	return ""
+}
+
+func (x *ClientConfig) GetPassword() string {
+	if x != nil {
+		return x.Password
+	}
+	return ""
 }
 
 var File_proxy_socks_config_proto protoreflect.FileDescriptor
@@ -289,12 +297,13 @@ const file_proxy_socks_config_proto_rawDesc = "" +
 	"user_level\x18\x06 \x01(\rR\tuserLevel\x1a;\n" +
 	"\rAccountsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xc0\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xc1\x01\n" +
 	"\fClientConfig\x125\n" +
 	"\aaddress\x18\x01 \x01(\v2\x1b.xray.common.net.IPOrDomainR\aaddress\x12\x12\n" +
 	"\x04port\x18\x02 \x01(\rR\x04port\x12.\n" +
-	"\x04user\x18\x03 \x01(\v2\x1a.xray.common.protocol.UserR\x04user\x125\n" +
-	"\bauthinfo\x18\x04 \x01(\v2\x19.xray.proxy.socks.AccountR\bauthinfo*%\n" +
+	"\x04user\x18\x03 \x01(\v2\x1a.xray.common.protocol.UserR\x04user\x12\x1a\n" +
+	"\busername\x18\x04 \x01(\tR\busername\x12\x1a\n" +
+	"\bpassword\x18\x05 \x01(\tR\bpassword*%\n" +
 	"\bAuthType\x12\v\n" +
 	"\aNO_AUTH\x10\x00\x12\f\n" +
 	"\bPASSWORD\x10\x01BR\n" +
@@ -329,12 +338,11 @@ var file_proxy_socks_config_proto_depIdxs = []int32{
 	5, // 2: xray.proxy.socks.ServerConfig.address:type_name -> xray.common.net.IPOrDomain
 	5, // 3: xray.proxy.socks.ClientConfig.address:type_name -> xray.common.net.IPOrDomain
 	6, // 4: xray.proxy.socks.ClientConfig.user:type_name -> xray.common.protocol.User
-	1, // 5: xray.proxy.socks.ClientConfig.authinfo:type_name -> xray.proxy.socks.Account
-	6, // [6:6] is the sub-list for method output_type
-	6, // [6:6] is the sub-list for method input_type
-	6, // [6:6] is the sub-list for extension type_name
-	6, // [6:6] is the sub-list for extension extendee
-	0, // [0:6] is the sub-list for field type_name
+	5, // [5:5] is the sub-list for method output_type
+	5, // [5:5] is the sub-list for method input_type
+	5, // [5:5] is the sub-list for extension type_name
+	5, // [5:5] is the sub-list for extension extendee
+	0, // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_proxy_socks_config_proto_init() }

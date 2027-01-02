@@ -43,11 +43,9 @@ func (c *TrojanClientConfig) Build() (proto.Message, error) {
 	}
 
 	config := &trojan.ClientConfig{
-		Address: c.Address.Build(),
-		Port:    uint32(c.Port),
-		Authinfo: &trojan.Account{
-			Password: c.Password,
-		},
+		Address:  c.Address.Build(),
+		Port:     uint32(c.Port),
+		Password: c.Password,
 		User: &protocol.User{
 			Level: c.Level,
 			Email: c.Email,

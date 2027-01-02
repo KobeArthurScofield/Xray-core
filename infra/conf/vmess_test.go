@@ -38,11 +38,9 @@ func TestVMessOutbound(t *testing.T) {
 					Email: "love@example.com",
 					Level: 255,
 				},
-				Authinfo: &vmess.Account{
-					Id: "e641f5ad-9397-41e3-bf1a-e8740dfed019",
-					SecuritySettings: &protocol.SecurityConfig{
-						Type: protocol.SecurityType_AUTO,
-					},
+				Id: "e641f5ad-9397-41e3-bf1a-e8740dfed019",
+				SecuritySettings: &vmess.SecurityConfig{
+					Type: vmess.SecurityType_AUTO,
 				},
 			},
 		},
@@ -77,8 +75,8 @@ func TestVMessInbound(t *testing.T) {
 						Email: "love@example.com",
 						Account: serial.ToTypedMessage(&vmess.Account{
 							Id: "27848739-7e62-4138-9fd3-098a63964b6b",
-							SecuritySettings: &protocol.SecurityConfig{
-								Type: protocol.SecurityType_AES128_GCM,
+							SecuritySettings: &vmess.SecurityConfig{
+								Type: vmess.SecurityType_AES128_GCM,
 							},
 						}),
 					},

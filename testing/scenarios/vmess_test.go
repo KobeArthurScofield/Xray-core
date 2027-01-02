@@ -95,11 +95,9 @@ func TestVMessGCM(t *testing.T) {
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
 					Address: net.NewIPOrDomain(net.LocalHostIP),
 					Port:    uint32(serverPort),
-					Authinfo: &vmess.Account{
-						Id: userID.String(),
-						SecuritySettings: &protocol.SecurityConfig{
-							Type: protocol.SecurityType_AES128_GCM,
-						},
+					Id:      userID.String(),
+					SecuritySettings: &vmess.SecurityConfig{
+						Type: vmess.SecurityType_AES128_GCM,
 					},
 				}),
 			},
@@ -192,11 +190,9 @@ func TestVMessGCMReadv(t *testing.T) {
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
 					Address: net.NewIPOrDomain(net.LocalHostIP),
 					Port:    uint32(serverPort),
-					Authinfo: &vmess.Account{
-						Id: userID.String(),
-						SecuritySettings: &protocol.SecurityConfig{
-							Type: protocol.SecurityType_AES128_GCM,
-						},
+					Id:      userID.String(),
+					SecuritySettings: &vmess.SecurityConfig{
+						Type: vmess.SecurityType_AES128_GCM,
 					},
 				}),
 			},
@@ -288,11 +284,9 @@ func TestVMessGCMUDP(t *testing.T) {
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
 					Address: net.NewIPOrDomain(net.LocalHostIP),
 					Port:    uint32(serverPort),
-					Authinfo: &vmess.Account{
-						Id: userID.String(),
-						SecuritySettings: &protocol.SecurityConfig{
-							Type: protocol.SecurityType_AES128_GCM,
-						},
+					Id:      userID.String(),
+					SecuritySettings: &vmess.SecurityConfig{
+						Type: vmess.SecurityType_AES128_GCM,
 					},
 				}),
 			},
@@ -382,11 +376,9 @@ func TestVMessChacha20(t *testing.T) {
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
 					Address: net.NewIPOrDomain(net.LocalHostIP),
 					Port:    uint32(serverPort),
-					Authinfo: &vmess.Account{
-						Id: userID.String(),
-						SecuritySettings: &protocol.SecurityConfig{
-							Type: protocol.SecurityType_CHACHA20_POLY1305,
-						},
+					Id:      userID.String(),
+					SecuritySettings: &vmess.SecurityConfig{
+						Type: vmess.SecurityType_CHACHA20_POLY1305,
 					},
 				}),
 			},
@@ -480,11 +472,9 @@ func TestVMessKCP(t *testing.T) {
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
 					Address: net.NewIPOrDomain(net.LocalHostIP),
 					Port:    uint32(serverPort),
-					Authinfo: &vmess.Account{
-						Id: userID.String(),
-						SecuritySettings: &protocol.SecurityConfig{
-							Type: protocol.SecurityType_AES128_GCM,
-						},
+					Id:      userID.String(),
+					SecuritySettings: &vmess.SecurityConfig{
+						Type: vmess.SecurityType_AES128_GCM,
 					},
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
@@ -582,11 +572,9 @@ func TestVMessKCPLarge(t *testing.T) {
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
 					Address: net.NewIPOrDomain(net.LocalHostIP),
 					Port:    uint32(serverPort),
-					Authinfo: &vmess.Account{
-						Id: userID.String(),
-						SecuritySettings: &protocol.SecurityConfig{
-							Type: protocol.SecurityType_AES128_GCM,
-						},
+					Id:      userID.String(),
+					SecuritySettings: &vmess.SecurityConfig{
+						Type: vmess.SecurityType_AES128_GCM,
 					},
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
@@ -683,11 +671,9 @@ func TestVMessGCMMux(t *testing.T) {
 					Multiplex: &vless.Multiplex{MaxInnerConns: 16}, // finished ones may still count
 					Address:   net.NewIPOrDomain(net.LocalHostIP),
 					Port:      uint32(carrierPort),
-					Authinfo: &vmess.Account{
-						Id: userID.String(),
-						SecuritySettings: &protocol.SecurityConfig{
-							Type: protocol.SecurityType_AES128_GCM,
-						},
+					Id:        userID.String(),
+					SecuritySettings: &vmess.SecurityConfig{
+						Type: vmess.SecurityType_AES128_GCM,
 					},
 				}),
 			},
@@ -806,11 +792,9 @@ func TestVMessGCMMuxUDP(t *testing.T) {
 					Multiplex: &vless.Multiplex{MaxInnerConns: 16},
 					Address:   net.NewIPOrDomain(net.LocalHostIP),
 					Port:      uint32(carrierPort),
-					Authinfo: &vmess.Account{
-						Id: userID.String(),
-						SecuritySettings: &protocol.SecurityConfig{
-							Type: protocol.SecurityType_AES128_GCM,
-						},
+					Id:        userID.String(),
+					SecuritySettings: &vmess.SecurityConfig{
+						Type: vmess.SecurityType_AES128_GCM,
 					},
 				}),
 			},
@@ -908,13 +892,11 @@ func TestVMessGCMLengthAuth(t *testing.T) {
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
 					Address: net.NewIPOrDomain(net.LocalHostIP),
 					Port:    uint32(serverPort),
-					Authinfo: &vmess.Account{
-						Id: userID.String(),
-						SecuritySettings: &protocol.SecurityConfig{
-							Type: protocol.SecurityType_AES128_GCM,
-						},
-						TestsEnabled: "AuthenticatedLength",
+					Id:      userID.String(),
+					SecuritySettings: &vmess.SecurityConfig{
+						Type: vmess.SecurityType_AES128_GCM,
 					},
+					TestsEnabled: "AuthenticatedLength",
 				}),
 			},
 		},
@@ -1007,13 +989,11 @@ func TestVMessGCMLengthAuthPlusNoTerminationSignal(t *testing.T) {
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
 					Address: net.NewIPOrDomain(net.LocalHostIP),
 					Port:    uint32(serverPort),
-					Authinfo: &vmess.Account{
-						Id: userID.String(),
-						SecuritySettings: &protocol.SecurityConfig{
-							Type: protocol.SecurityType_AES128_GCM,
-						},
-						TestsEnabled: "AuthenticatedLength|NoTerminationSignal",
+					Id:      userID.String(),
+					SecuritySettings: &vmess.SecurityConfig{
+						Type: vmess.SecurityType_AES128_GCM,
 					},
+					TestsEnabled: "AuthenticatedLength|NoTerminationSignal",
 				}),
 			},
 		},

@@ -23,23 +23,12 @@ type VMessAccount struct {
 
 // Build implements Buildable
 func (a *VMessAccount) Build() *vmess.Account {
-	var st protocol.SecurityType
-	switch strings.ToLower(a.Security) {
-	case "aes-128-gcm":
-		st = protocol.SecurityType_AES128_GCM
-	case "chacha20-poly1305":
-		st = protocol.SecurityType_CHACHA20_POLY1305
-	case "auto":
-		st = protocol.SecurityType_AUTO
-	default:
-		st = protocol.SecurityType_AUTO
-	}
+	var st vmess.SecurityType
+	st := vmess.GetVMessSecurityFromString(a.Security)
 	return &vmess.Account{
-		Id: a.ID,
-		SecuritySettings: &protocol.SecurityConfig{
-			Type: st,
-		},
-		TestsEnabled: a.Experiments,
+		Id:               a.ID,
+		SecuritySettings: st,
+		TestsEnabled:     a.Experiments,
 	}
 }
 
@@ -132,17 +121,13 @@ func (c *VMessOutboundConfig) Build() (proto.Message, error) {
 		return nil, err
 	}
 
-	vmessAuth := &VMessAccount{
-		ID:          uid.String(),
-		Security:    c.Security,
-		Experiments: c.Experiments,
-	}
-
 	config := &outbound.Config{
-		Address:   c.Address.Build(),
-		Port:      uint32(c.Port),
-		Authinfo:  vmessAuth.Build(),
-		Multiplex: multiplex,
+		Address:          c.Address.Build(),
+		Port:             uint32(c.Port),
+		Id:               uid.String(),
+		SecuritySettings: vmess.GetVMessSecurityFromString(c.Security)
+		TestsEnabled:     c.Experiments,
+		Multiplex:        multiplex,
 		User: &protocol.User{
 			Level: c.Level,
 			Email: c.Email,

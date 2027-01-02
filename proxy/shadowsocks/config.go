@@ -64,34 +64,7 @@ func createXChaCha20Poly1305(key []byte) cipher.AEAD {
 }
 
 func (a *Account) getCipher() (Cipher, error) {
-	switch a.CipherType {
-	case CipherType_AES_128_GCM:
-		return &AEADCipher{
-			KeyBytes:        16,
-			IVBytes:         16,
-			AEADAuthCreator: createAesGcm,
-		}, nil
-	case CipherType_AES_256_GCM:
-		return &AEADCipher{
-			KeyBytes:        32,
-			IVBytes:         32,
-			AEADAuthCreator: createAesGcm,
-		}, nil
-	case CipherType_CHACHA20_POLY1305:
-		return &AEADCipher{
-			KeyBytes:        32,
-			IVBytes:         32,
-			AEADAuthCreator: createChaCha20Poly1305,
-		}, nil
-	case CipherType_XCHACHA20_POLY1305:
-		return &AEADCipher{
-			KeyBytes:        32,
-			IVBytes:         32,
-			AEADAuthCreator: createXChaCha20Poly1305,
-		}, nil
-	default:
-		return nil, errors.New("Unsupported cipher.")
-	}
+	return GetCipherFromType(a.CipherType)
 }
 
 // AsAccount implements protocol.AsAccount.
@@ -211,4 +184,51 @@ func passwordToCipherKey(password []byte, keySize int32) []byte {
 func hkdfSHA1(secret, salt, outKey []byte) {
 	r := hkdf.New(sha1.New, secret, salt, []byte("ss-subkey"))
 	common.Must2(io.ReadFull(r, outKey))
+}
+
+func AuthFromConfig(ciphertype CipherType, password string) (MemoryAccount, error) {
+	cipher, err := GetCipherFromType(ciphertype)
+	if err != nil {
+		return nil, errors.New("failed to get cipher").Base(err)
+	}
+	if len(password) <= 0 {
+		return nil, errors.New("password length is zero")
+	}
+	return &MemoryAccount{
+		Cipher:     cipher,
+		CipherType: ciphertype,
+		Key:        passwordToCipherKey([]byte(password), cipher.KeySize()),
+		Password:   password,
+	}, nil
+}
+
+func GetCipherFromType(ct CipherType) (Cipher, error) {
+	switch ct {
+	case CipherType_AES_128_GCM:
+		return &AEADCipher{
+			KeyBytes:        16,
+			IVBytes:         16,
+			AEADAuthCreator: createAesGcm,
+		}, nil
+	case CipherType_AES_256_GCM:
+		return &AEADCipher{
+			KeyBytes:        32,
+			IVBytes:         32,
+			AEADAuthCreator: createAesGcm,
+		}, nil
+	case CipherType_CHACHA20_POLY1305:
+		return &AEADCipher{
+			KeyBytes:        32,
+			IVBytes:         32,
+			AEADAuthCreator: createChaCha20Poly1305,
+		}, nil
+	case CipherType_XCHACHA20_POLY1305:
+		return &AEADCipher{
+			KeyBytes:        32,
+			IVBytes:         32,
+			AEADAuthCreator: createXChaCha20Poly1305,
+		}, nil
+	default:
+		return nil, errors.New("Unsupported cipher.")
+	}
 }

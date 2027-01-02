@@ -177,12 +177,10 @@ func TestDialerProxy(t *testing.T) {
 		Outbound: []*core.OutboundHandlerConfig{
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id:         serverUserID.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(serverPort),
+					Id:         serverUserID.String(),
+					Encryption: "none",
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
 					StreamSettings: &internet.StreamConfig{
@@ -195,12 +193,10 @@ func TestDialerProxy(t *testing.T) {
 			{
 				Tag: "proxy",
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(proxyPort),
-					Authinfo: &vless.Account{
-						Id:         proxyUserID.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(proxyPort),
+					Id:         proxyUserID.String(),
+					Encryption: "none",
 				}),
 			},
 		},
@@ -310,12 +306,10 @@ func TestDialerProxyOverKCP(t *testing.T) {
 		Outbound: []*core.OutboundHandlerConfig{
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id:         serverUserID.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(serverPort),
+					Id:         serverUserID.String(),
+					Encryption: "none",
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
 					StreamSettings: &internet.StreamConfig{
@@ -329,12 +323,10 @@ func TestDialerProxyOverKCP(t *testing.T) {
 			{
 				Tag: "proxy",
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(proxyPort),
-					Authinfo: &vless.Account{
-						Id:         proxyUserID.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(proxyPort),
+					Id:         proxyUserID.String(),
+					Encryption: "none",
 				}),
 			},
 		},
@@ -677,12 +669,10 @@ func TestDialXray(t *testing.T) {
 		Outbound: []*core.OutboundHandlerConfig{
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id:         userID.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(serverPort),
+					Id:         userID.String(),
+					Encryption: "none",
 				}),
 			},
 		},

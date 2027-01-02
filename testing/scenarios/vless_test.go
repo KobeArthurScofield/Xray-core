@@ -155,9 +155,7 @@ func testVlessTCP(t *testing.T, nativeMux bool) {
 					Multiplex: multiplex,
 					Address:   net.NewIPOrDomain(net.LocalHostIP),
 					Port:      uint32(outboundPort),
-					Authinfo: &vless.Account{
-						Id: userID.String(),
-					},
+					Id:        userID.String(),
 				}),
 			},
 		},
@@ -267,9 +265,7 @@ func TestVlessTls(t *testing.T) {
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
 					Address: net.NewIPOrDomain(net.LocalHostIP),
 					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id: userID.String(),
-					},
+					Id:      userID.String(),
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
 					StreamSettings: &internet.StreamConfig{
@@ -387,10 +383,8 @@ func TestVlessXtlsVision(t *testing.T) {
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
 					Address: net.NewIPOrDomain(net.LocalHostIP),
 					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id:   userID.String(),
-						Flow: vless.XRV,
-					},
+					Id:      userID.String(),
+					Flow:    vless.XRV,
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
 					StreamSettings: &internet.StreamConfig{
@@ -528,10 +522,8 @@ func TestVlessXtlsVisionReality(t *testing.T) {
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
 					Address: net.NewIPOrDomain(net.LocalHostIP),
 					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id:   userID.String(),
-						Flow: vless.XRV,
-					},
+					Id:      userID.String(),
+					Flow:    vless.XRV,
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
 					StreamSettings: &internet.StreamConfig{
@@ -667,9 +659,7 @@ func TestVlessRealityFingerprints(t *testing.T) {
 					ProxySettings: serial.ToTypedMessage(&outbound.Config{
 						Address: net.NewIPOrDomain(net.LocalHostIP),
 						Port:    uint32(serverPort),
-						Authinfo: &vless.Account{
-							Id: userID.String(),
-						},
+						Id:      userID.String(),
 					}),
 					SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
 						StreamSettings: &internet.StreamConfig{

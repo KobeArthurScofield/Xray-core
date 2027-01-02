@@ -92,11 +92,8 @@ func (v *SocksClientConfig) Build() (proto.Message, error) {
 	}
 
 	if len(v.Username) > 0 {
-		account := &SocksAccount{
-			Username: v.Username,
-			Password: v.Password,
-		}
-		config.Authinfo = account.Build()
+		config.Username = v.Username
+		config.Password = v.Password
 	}
 
 	return config, nil

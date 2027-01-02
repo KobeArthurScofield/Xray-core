@@ -221,12 +221,10 @@ func (v *ShadowsocksClientConfig) Build() (proto.Message, error) {
 	}
 
 	config := &shadowsocks.ClientConfig{
-		Address: v.Address.Build(),
-		Port:    uint32(v.Port),
-		Authinfo: &shadowsocks.Account{
-			Password:   v.Password,
-			CipherType: cipherFromString(v.Cipher),
-		},
+		Address:    v.Address.Build(),
+		Port:       uint32(v.Port),
+		Password:   v.Password,
+		CipherType: cipherFromString(v.Cipher),
 		User: &protocol.User{
 			Level: v.Level,
 			Email: v.Email,

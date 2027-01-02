@@ -7,7 +7,6 @@
 package vmess
 
 import (
-	protocol "github.com/xtls/xray-core/common/protocol"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -22,22 +21,114 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type SecurityType int32
+
+const (
+	SecurityType_UNKNOWN           SecurityType = 0
+	SecurityType_AUTO              SecurityType = 2
+	SecurityType_AES128_GCM        SecurityType = 3
+	SecurityType_CHACHA20_POLY1305 SecurityType = 4
+)
+
+// Enum value maps for SecurityType.
+var (
+	SecurityType_name = map[int32]string{
+		0: "UNKNOWN",
+		2: "AUTO",
+		3: "AES128_GCM",
+		4: "CHACHA20_POLY1305",
+	}
+	SecurityType_value = map[string]int32{
+		"UNKNOWN":           0,
+		"AUTO":              2,
+		"AES128_GCM":        3,
+		"CHACHA20_POLY1305": 4,
+	}
+)
+
+func (x SecurityType) Enum() *SecurityType {
+	p := new(SecurityType)
+	*p = x
+	return p
+}
+
+func (x SecurityType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SecurityType) Descriptor() protoreflect.EnumDescriptor {
+	return file_proxy_vmess_account_proto_enumTypes[0].Descriptor()
+}
+
+func (SecurityType) Type() protoreflect.EnumType {
+	return &file_proxy_vmess_account_proto_enumTypes[0]
+}
+
+func (x SecurityType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SecurityType.Descriptor instead.
+func (SecurityType) EnumDescriptor() ([]byte, []int) {
+	return file_proxy_vmess_account_proto_rawDescGZIP(), []int{0}
+}
+
+type SecurityConfig struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Type          SecurityType           `protobuf:"varint,1,opt,name=type,proto3,enum=xray.proxy.vmess.SecurityType" json:"type,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SecurityConfig) Reset() {
+	*x = SecurityConfig{}
+	mi := &file_proxy_vmess_account_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SecurityConfig) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SecurityConfig) ProtoMessage() {}
+
+func (x *SecurityConfig) ProtoReflect() protoreflect.Message {
+	mi := &file_proxy_vmess_account_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SecurityConfig.ProtoReflect.Descriptor instead.
+func (*SecurityConfig) Descriptor() ([]byte, []int) {
+	return file_proxy_vmess_account_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *SecurityConfig) GetType() SecurityType {
+	if x != nil {
+		return x.Type
+	}
+	return SecurityType_UNKNOWN
+}
+
 type Account struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID of the account, in the form of a UUID, e.g.,
 	// "66ad4540-b58c-4ad2-9926-ea63445a9b57".
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// Security settings. Only applies to client side.
-	SecuritySettings *protocol.SecurityConfig `protobuf:"bytes,3,opt,name=security_settings,json=securitySettings,proto3" json:"security_settings,omitempty"`
-	// Define tests enabled for this account
-	TestsEnabled  string `protobuf:"bytes,4,opt,name=tests_enabled,json=testsEnabled,proto3" json:"tests_enabled,omitempty"`
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Account) Reset() {
 	*x = Account{}
-	mi := &file_proxy_vmess_account_proto_msgTypes[0]
+	mi := &file_proxy_vmess_account_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -49,7 +140,7 @@ func (x *Account) String() string {
 func (*Account) ProtoMessage() {}
 
 func (x *Account) ProtoReflect() protoreflect.Message {
-	mi := &file_proxy_vmess_account_proto_msgTypes[0]
+	mi := &file_proxy_vmess_account_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -62,7 +153,7 @@ func (x *Account) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Account.ProtoReflect.Descriptor instead.
 func (*Account) Descriptor() ([]byte, []int) {
-	return file_proxy_vmess_account_proto_rawDescGZIP(), []int{0}
+	return file_proxy_vmess_account_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *Account) GetId() string {
@@ -72,29 +163,21 @@ func (x *Account) GetId() string {
 	return ""
 }
 
-func (x *Account) GetSecuritySettings() *protocol.SecurityConfig {
-	if x != nil {
-		return x.SecuritySettings
-	}
-	return nil
-}
-
-func (x *Account) GetTestsEnabled() string {
-	if x != nil {
-		return x.TestsEnabled
-	}
-	return ""
-}
-
 var File_proxy_vmess_account_proto protoreflect.FileDescriptor
 
 const file_proxy_vmess_account_proto_rawDesc = "" +
 	"\n" +
-	"\x19proxy/vmess/account.proto\x12\x10xray.proxy.vmess\x1a\x1dcommon/protocol/headers.proto\"\x91\x01\n" +
+	"\x19proxy/vmess/account.proto\x12\x10xray.proxy.vmess\"D\n" +
+	"\x0eSecurityConfig\x122\n" +
+	"\x04type\x18\x01 \x01(\x0e2\x1e.xray.proxy.vmess.SecurityTypeR\x04type\"\x19\n" +
 	"\aAccount\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12Q\n" +
-	"\x11security_settings\x18\x03 \x01(\v2$.xray.common.protocol.SecurityConfigR\x10securitySettings\x12#\n" +
-	"\rtests_enabled\x18\x04 \x01(\tR\ftestsEnabledBR\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id*L\n" +
+	"\fSecurityType\x12\v\n" +
+	"\aUNKNOWN\x10\x00\x12\b\n" +
+	"\x04AUTO\x10\x02\x12\x0e\n" +
+	"\n" +
+	"AES128_GCM\x10\x03\x12\x15\n" +
+	"\x11CHACHA20_POLY1305\x10\x04BR\n" +
 	"\x14com.xray.proxy.vmessP\x01Z%github.com/xtls/xray-core/proxy/vmess\xaa\x02\x10Xray.Proxy.Vmessb\x06proto3"
 
 var (
@@ -109,13 +192,15 @@ func file_proxy_vmess_account_proto_rawDescGZIP() []byte {
 	return file_proxy_vmess_account_proto_rawDescData
 }
 
-var file_proxy_vmess_account_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_proxy_vmess_account_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_proxy_vmess_account_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_proxy_vmess_account_proto_goTypes = []any{
-	(*Account)(nil),                 // 0: xray.proxy.vmess.Account
-	(*protocol.SecurityConfig)(nil), // 1: xray.common.protocol.SecurityConfig
+	(SecurityType)(0),      // 0: xray.proxy.vmess.SecurityType
+	(*SecurityConfig)(nil), // 1: xray.proxy.vmess.SecurityConfig
+	(*Account)(nil),        // 2: xray.proxy.vmess.Account
 }
 var file_proxy_vmess_account_proto_depIdxs = []int32{
-	1, // 0: xray.proxy.vmess.Account.security_settings:type_name -> xray.common.protocol.SecurityConfig
+	0, // 0: xray.proxy.vmess.SecurityConfig.type:type_name -> xray.proxy.vmess.SecurityType
 	1, // [1:1] is the sub-list for method output_type
 	1, // [1:1] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
@@ -133,13 +218,14 @@ func file_proxy_vmess_account_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proxy_vmess_account_proto_rawDesc), len(file_proxy_vmess_account_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   1,
+			NumEnums:      1,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_proxy_vmess_account_proto_goTypes,
 		DependencyIndexes: file_proxy_vmess_account_proto_depIdxs,
+		EnumInfos:         file_proxy_vmess_account_proto_enumTypes,
 		MessageInfos:      file_proxy_vmess_account_proto_msgTypes,
 	}.Build()
 	File_proxy_vmess_account_proto = out.File

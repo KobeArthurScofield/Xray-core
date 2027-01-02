@@ -432,12 +432,10 @@ func TestCommanderAddRemoveUser(t *testing.T) {
 		Outbound: []*core.OutboundHandlerConfig{
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id:         u2.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(serverPort),
+					Id:         u2.String(),
+					Encryption: "none",
 				}),
 			},
 		},
@@ -604,12 +602,10 @@ func TestCommanderStats(t *testing.T) {
 		Outbound: []*core.OutboundHandlerConfig{
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id:         userID.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(serverPort),
+					Id:         userID.String(),
+					Encryption: "none",
 				}),
 			},
 		},

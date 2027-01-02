@@ -94,12 +94,10 @@ func TestSimpleTLSConnection(t *testing.T) {
 		Outbound: []*core.OutboundHandlerConfig{
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id:         userID.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(serverPort),
+					Id:         userID.String(),
+					Encryption: "none",
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
 					StreamSettings: &internet.StreamConfig{
@@ -206,12 +204,10 @@ func TestAutoIssuingCertificate(t *testing.T) {
 		Outbound: []*core.OutboundHandlerConfig{
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id:         userID.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(serverPort),
+					Id:         userID.String(),
+					Encryption: "none",
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
 					StreamSettings: &internet.StreamConfig{
@@ -310,12 +306,10 @@ func TestTLSOverKCP(t *testing.T) {
 		Outbound: []*core.OutboundHandlerConfig{
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id:         userID.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(serverPort),
+					Id:         userID.String(),
+					Encryption: "none",
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
 					StreamSettings: &internet.StreamConfig{
@@ -409,12 +403,10 @@ func TestTLSOverWebSocket(t *testing.T) {
 		Outbound: []*core.OutboundHandlerConfig{
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id:         userID.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(serverPort),
+					Id:         userID.String(),
+					Encryption: "none",
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
 					StreamSettings: &internet.StreamConfig{
@@ -524,12 +516,10 @@ func TestGRPC(t *testing.T) {
 		Outbound: []*core.OutboundHandlerConfig{
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id:         userID.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(serverPort),
+					Id:         userID.String(),
+					Encryption: "none",
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
 					StreamSettings: &internet.StreamConfig{
@@ -639,12 +629,10 @@ func TestGRPCMultiMode(t *testing.T) {
 		Outbound: []*core.OutboundHandlerConfig{
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id:         userID.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(serverPort),
+					Id:         userID.String(),
+					Encryption: "none",
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
 					StreamSettings: &internet.StreamConfig{
@@ -747,12 +735,10 @@ func TestSimpleTLSConnectionPinned(t *testing.T) {
 		Outbound: []*core.OutboundHandlerConfig{
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id:         userID.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(serverPort),
+					Id:         userID.String(),
+					Encryption: "none",
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
 					StreamSettings: &internet.StreamConfig{
@@ -845,12 +831,10 @@ func TestSimpleTLSConnectionPinnedWrongCert(t *testing.T) {
 		Outbound: []*core.OutboundHandlerConfig{
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id:         userID.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(serverPort),
+					Id:         userID.String(),
+					Encryption: "none",
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
 					StreamSettings: &internet.StreamConfig{
@@ -942,12 +926,10 @@ func TestUTLSConnectionPinned(t *testing.T) {
 		Outbound: []*core.OutboundHandlerConfig{
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id:         userID.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(serverPort),
+					Id:         userID.String(),
+					Encryption: "none",
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
 					StreamSettings: &internet.StreamConfig{
@@ -1041,12 +1023,10 @@ func TestUTLSConnectionPinnedWrongCert(t *testing.T) {
 		Outbound: []*core.OutboundHandlerConfig{
 			{
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
-					Address: net.NewIPOrDomain(net.LocalHostIP),
-					Port:    uint32(serverPort),
-					Authinfo: &vless.Account{
-						Id:         userID.String(),
-						Encryption: "none",
-					},
+					Address:    net.NewIPOrDomain(net.LocalHostIP),
+					Port:       uint32(serverPort),
+					Id:         userID.String(),
+					Encryption: "none",
 				}),
 				SenderSettings: serial.ToTypedMessage(&proxyman.SenderConfig{
 					StreamSettings: &internet.StreamConfig{

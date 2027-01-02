@@ -47,7 +47,7 @@ func New(ctx context.Context, config *Config) (*Handler, error) {
 	if err != nil {
 		return nil, errors.New("failed to get server destination").Base(err)
 	}
-	authinfo, err := config.Authinfo.AsAccount()
+	authinfo, err := AuthFromConfig(config.Id, config.SecuritySettings, config.TestsEnabled)
 	if err != nil {
 		return nil, errors.New("user account for authentication is not valid").Base(err)
 	}
@@ -55,7 +55,7 @@ func New(ctx context.Context, config *Config) (*Handler, error) {
 	handler := &Handler{
 		parent:        parent,
 		destination:   dest,
-		authinfo:      authinfo.(*vmess.MemoryAccount),
+		authinfo:      authinfo,
 		user:          config.User.ToOutboundMemoryUser(),
 		policyManager: instance.Policy,
 	}
@@ -130,7 +130,6 @@ func (h *Handler) process(ctx context.Context, link *buf.Link, command protocol.
 		Command:  protocol.RequestCommandTCP,
 		Address:  target.Address,
 		Port:     target.Port,
-		Option:   protocol.RequestOptionChunkStream,
 	}
 	switch {
 	case native || singleXUDP:
@@ -141,15 +140,15 @@ func (h *Handler) process(ctx context.Context, link *buf.Link, command protocol.
 
 	request.Security = h.authinfo.Security
 
-	if request.Security == protocol.SecurityType_AES128_GCM || request.Security == protocol.SecurityType_CHACHA20_POLY1305 {
-		request.Option.Set(protocol.RequestOptionChunkMasking)
+	if request.Security == vmess.SecurityType_AES128_GCM || request.Security == vmess.SecurityType_CHACHA20_POLY1305 {
+		request.Option.Set(encoding.RequestOptionChunkMasking)
 	}
-	if shouldEnablePadding(request.Security) && request.Option.Has(protocol.RequestOptionChunkMasking) {
-		request.Option.Set(protocol.RequestOptionGlobalPadding)
+	if shouldEnablePadding(request.Security) && request.Option.Has(encoding.RequestOptionChunkMasking) {
+		request.Option.Set(encoding.RequestOptionGlobalPadding)
 	}
 
 	if h.authinfo.AuthenticatedLengthExperiment {
-		request.Option.Set(protocol.RequestOptionAuthenticatedLength)
+		request.Option.Set(encoding.RequestOptionAuthenticatedLength)
 	}
 
 	hashkdf := hmac.New(sha256.New, []byte("VMessBF"))
@@ -246,7 +245,7 @@ func (h *Handler) process(ctx context.Context, link *buf.Link, command protocol.
 var enablePadding atomic.Bool
 
 func shouldEnablePadding(s protocol.SecurityType) bool {
-	return enablePadding.Load() || s == protocol.SecurityType_AES128_GCM || s == protocol.SecurityType_CHACHA20_POLY1305 || s == protocol.SecurityType_AUTO
+	return enablePadding.Load() || s == vmess.SecurityType_AES128_GCM || s == vmess.SecurityType_CHACHA20_POLY1305 || s == vmess.SecurityType_AUTO
 }
 
 func reloadEnvSettings() error {

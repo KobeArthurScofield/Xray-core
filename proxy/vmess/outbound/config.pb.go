@@ -26,14 +26,16 @@ const (
 )
 
 type Config struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Address       *net.IPOrDomain        `protobuf:"bytes,1,opt,name=address,proto3" json:"address,omitempty"`
-	Port          uint32                 `protobuf:"varint,2,opt,name=port,proto3" json:"port,omitempty"`
-	User          *protocol.User         `protobuf:"bytes,3,opt,name=user,proto3" json:"user,omitempty"`
-	Authinfo      *vmess.Account         `protobuf:"bytes,4,opt,name=authinfo,proto3" json:"authinfo,omitempty"`
-	Multiplex     *vless.Multiplex       `protobuf:"bytes,5,opt,name=multiplex,proto3" json:"multiplex,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Address          *net.IPOrDomain        `protobuf:"bytes,1,opt,name=address,proto3" json:"address,omitempty"`
+	Port             uint32                 `protobuf:"varint,2,opt,name=port,proto3" json:"port,omitempty"`
+	User             *protocol.User         `protobuf:"bytes,3,opt,name=user,proto3" json:"user,omitempty"`
+	Id               string                 `protobuf:"bytes,4,opt,name=id,proto3" json:"id,omitempty"`
+	SecuritySettings *vmess.SecurityConfig  `protobuf:"bytes,5,opt,name=security_settings,json=securitySettings,proto3" json:"security_settings,omitempty"`
+	TestsEnabled     string                 `protobuf:"bytes,6,opt,name=tests_enabled,json=testsEnabled,proto3" json:"tests_enabled,omitempty"`
+	Multiplex        *vless.Multiplex       `protobuf:"bytes,7,opt,name=multiplex,proto3" json:"multiplex,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *Config) Reset() {
@@ -87,11 +89,25 @@ func (x *Config) GetUser() *protocol.User {
 	return nil
 }
 
-func (x *Config) GetAuthinfo() *vmess.Account {
+func (x *Config) GetId() string {
 	if x != nil {
-		return x.Authinfo
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Config) GetSecuritySettings() *vmess.SecurityConfig {
+	if x != nil {
+		return x.SecuritySettings
 	}
 	return nil
+}
+
+func (x *Config) GetTestsEnabled() string {
+	if x != nil {
+		return x.TestsEnabled
+	}
+	return ""
 }
 
 func (x *Config) GetMultiplex() *vless.Multiplex {
@@ -105,13 +121,15 @@ var File_proxy_vmess_outbound_config_proto protoreflect.FileDescriptor
 
 const file_proxy_vmess_outbound_config_proto_rawDesc = "" +
 	"\n" +
-	"!proxy/vmess/outbound/config.proto\x12\x19xray.proxy.vmess.outbound\x1a\x18common/net/address.proto\x1a\x1acommon/protocol/user.proto\x1a\x19proxy/vless/account.proto\x1a\x19proxy/vmess/account.proto\"\xf5\x01\n" +
+	"!proxy/vmess/outbound/config.proto\x12\x19xray.proxy.vmess.outbound\x1a\x18common/net/address.proto\x1a\x1acommon/protocol/user.proto\x1a\x19proxy/vless/account.proto\x1a\x19proxy/vmess/account.proto\"\xc2\x02\n" +
 	"\x06Config\x125\n" +
 	"\aaddress\x18\x01 \x01(\v2\x1b.xray.common.net.IPOrDomainR\aaddress\x12\x12\n" +
 	"\x04port\x18\x02 \x01(\rR\x04port\x12.\n" +
-	"\x04user\x18\x03 \x01(\v2\x1a.xray.common.protocol.UserR\x04user\x125\n" +
-	"\bauthinfo\x18\x04 \x01(\v2\x19.xray.proxy.vmess.AccountR\bauthinfo\x129\n" +
-	"\tmultiplex\x18\x05 \x01(\v2\x1b.xray.proxy.vless.MultiplexR\tmultiplexBm\n" +
+	"\x04user\x18\x03 \x01(\v2\x1a.xray.common.protocol.UserR\x04user\x12\x0e\n" +
+	"\x02id\x18\x04 \x01(\tR\x02id\x12M\n" +
+	"\x11security_settings\x18\x05 \x01(\v2 .xray.proxy.vmess.SecurityConfigR\x10securitySettings\x12#\n" +
+	"\rtests_enabled\x18\x06 \x01(\tR\ftestsEnabled\x129\n" +
+	"\tmultiplex\x18\a \x01(\v2\x1b.xray.proxy.vless.MultiplexR\tmultiplexBm\n" +
 	"\x1dcom.xray.proxy.vmess.outboundP\x01Z.github.com/xtls/xray-core/proxy/vmess/outbound\xaa\x02\x19Xray.Proxy.Vmess.Outboundb\x06proto3"
 
 var (
@@ -128,16 +146,16 @@ func file_proxy_vmess_outbound_config_proto_rawDescGZIP() []byte {
 
 var file_proxy_vmess_outbound_config_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_proxy_vmess_outbound_config_proto_goTypes = []any{
-	(*Config)(nil),          // 0: xray.proxy.vmess.outbound.Config
-	(*net.IPOrDomain)(nil),  // 1: xray.common.net.IPOrDomain
-	(*protocol.User)(nil),   // 2: xray.common.protocol.User
-	(*vmess.Account)(nil),   // 3: xray.proxy.vmess.Account
-	(*vless.Multiplex)(nil), // 4: xray.proxy.vless.Multiplex
+	(*Config)(nil),               // 0: xray.proxy.vmess.outbound.Config
+	(*net.IPOrDomain)(nil),       // 1: xray.common.net.IPOrDomain
+	(*protocol.User)(nil),        // 2: xray.common.protocol.User
+	(*vmess.SecurityConfig)(nil), // 3: xray.proxy.vmess.SecurityConfig
+	(*vless.Multiplex)(nil),      // 4: xray.proxy.vless.Multiplex
 }
 var file_proxy_vmess_outbound_config_proto_depIdxs = []int32{
 	1, // 0: xray.proxy.vmess.outbound.Config.address:type_name -> xray.common.net.IPOrDomain
 	2, // 1: xray.proxy.vmess.outbound.Config.user:type_name -> xray.common.protocol.User
-	3, // 2: xray.proxy.vmess.outbound.Config.authinfo:type_name -> xray.proxy.vmess.Account
+	3, // 2: xray.proxy.vmess.outbound.Config.security_settings:type_name -> xray.proxy.vmess.SecurityConfig
 	4, // 3: xray.proxy.vmess.outbound.Config.multiplex:type_name -> xray.proxy.vless.Multiplex
 	4, // [4:4] is the sub-list for method output_type
 	4, // [4:4] is the sub-list for method input_type

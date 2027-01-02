@@ -123,10 +123,8 @@ func TestReverseProxy(t *testing.T) {
 				ProxySettings: serial.ToTypedMessage(&outbound.Config{
 					Address: net.NewIPOrDomain(net.LocalHostIP),
 					Port:    uint32(reversePort),
-					Authinfo: &vless.Account{
-						Id:      userID.String(),
-						Reverse: &vless.Reverse{Tag: "bridge"},
-					},
+					Id:      userID.String(),
+					Reverse: &vless.Reverse{Tag: "bridge"},
 				}),
 			},
 		},

@@ -9,6 +9,7 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"github.com/xtls/xray-core/common"
+	"github.com/xtls/xray-core/common/errors"
 	"github.com/xtls/xray-core/common/protocol"
 )
 
@@ -59,4 +60,15 @@ func hexString(data []byte) string {
 		str += fmt.Sprintf("%02x", v)
 	}
 	return str
+}
+
+func AuthFromConfig(password string) (MemoryAccount, error) {
+	if len(password) <= 0 {
+		return nil, errors.New("invalid password")
+	}
+	key := hexSha224(password)
+	return &MemoryAccount{
+		Password: password,
+		Key:      key,
+	}, nil
 }

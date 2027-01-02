@@ -75,11 +75,8 @@ func (v *HTTPClientConfig) Build() (proto.Message, error) {
 	}
 
 	if len(v.Username) > 0 {
-		account := &HTTPAccount{
-			Username: v.Username,
-			Password: v.Password,
-		}
-		config.Authinfo = account.Build()
+		config.Username = v.Username
+		config.Password = v.Password
 	}
 
 	config.Header = make([]*http.Header, 0, 32)

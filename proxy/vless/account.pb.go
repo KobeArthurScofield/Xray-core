@@ -80,13 +80,9 @@ type Account struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// Flow settings. May be "xtls-rprx-vision".
 	Flow          string   `protobuf:"bytes,2,opt,name=flow,proto3" json:"flow,omitempty"`
-	Encryption    string   `protobuf:"bytes,3,opt,name=encryption,proto3" json:"encryption,omitempty"`
-	XorMode       uint32   `protobuf:"varint,4,opt,name=xorMode,proto3" json:"xorMode,omitempty"`
-	Seconds       uint32   `protobuf:"varint,5,opt,name=seconds,proto3" json:"seconds,omitempty"`
-	Padding       string   `protobuf:"bytes,6,opt,name=padding,proto3" json:"padding,omitempty"`
-	Reverse       *Reverse `protobuf:"bytes,7,opt,name=reverse,proto3" json:"reverse,omitempty"`
-	Testpre       uint32   `protobuf:"varint,8,opt,name=testpre,proto3" json:"testpre,omitempty"`
-	Testseed      []uint32 `protobuf:"varint,9,rep,packed,name=testseed,proto3" json:"testseed,omitempty"`
+	Reverse       *Reverse `protobuf:"bytes,3,opt,name=reverse,proto3" json:"reverse,omitempty"`
+	Testpre       uint32   `protobuf:"varint,4,opt,name=testpre,proto3" json:"testpre,omitempty"`
+	Testseed      []uint32 `protobuf:"varint,5,rep,packed,name=testseed,proto3" json:"testseed,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -131,34 +127,6 @@ func (x *Account) GetId() string {
 func (x *Account) GetFlow() string {
 	if x != nil {
 		return x.Flow
-	}
-	return ""
-}
-
-func (x *Account) GetEncryption() string {
-	if x != nil {
-		return x.Encryption
-	}
-	return ""
-}
-
-func (x *Account) GetXorMode() uint32 {
-	if x != nil {
-		return x.XorMode
-	}
-	return 0
-}
-
-func (x *Account) GetSeconds() uint32 {
-	if x != nil {
-		return x.Seconds
-	}
-	return 0
-}
-
-func (x *Account) GetPadding() string {
-	if x != nil {
-		return x.Padding
 	}
 	return ""
 }
@@ -267,19 +235,13 @@ const file_proxy_vless_account_proto_rawDesc = "" +
 	"\x19proxy/vless/account.proto\x12\x10xray.proxy.vless\x1a\x19app/proxyman/config.proto\"Z\n" +
 	"\aReverse\x12\x10\n" +
 	"\x03tag\x18\x01 \x01(\tR\x03tag\x12=\n" +
-	"\bsniffing\x18\x02 \x01(\v2!.xray.app.proxyman.SniffingConfigR\bsniffing\"\x86\x02\n" +
+	"\bsniffing\x18\x02 \x01(\v2!.xray.app.proxyman.SniffingConfigR\bsniffing\"\x98\x01\n" +
 	"\aAccount\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04flow\x18\x02 \x01(\tR\x04flow\x12\x1e\n" +
-	"\n" +
-	"encryption\x18\x03 \x01(\tR\n" +
-	"encryption\x12\x18\n" +
-	"\axorMode\x18\x04 \x01(\rR\axorMode\x12\x18\n" +
-	"\aseconds\x18\x05 \x01(\rR\aseconds\x12\x18\n" +
-	"\apadding\x18\x06 \x01(\tR\apadding\x123\n" +
-	"\areverse\x18\a \x01(\v2\x19.xray.proxy.vless.ReverseR\areverse\x12\x18\n" +
-	"\atestpre\x18\b \x01(\rR\atestpre\x12\x1a\n" +
-	"\btestseed\x18\t \x03(\rR\btestseed\"\xdd\x01\n" +
+	"\x04flow\x18\x02 \x01(\tR\x04flow\x123\n" +
+	"\areverse\x18\x03 \x01(\v2\x19.xray.proxy.vless.ReverseR\areverse\x12\x18\n" +
+	"\atestpre\x18\x04 \x01(\rR\atestpre\x12\x1a\n" +
+	"\btestseed\x18\x05 \x03(\rR\btestseed\"\xdd\x01\n" +
 	"\tMultiplex\x12$\n" +
 	"\rmaxInnerConns\x18\x01 \x01(\x05R\rmaxInnerConns\x12,\n" +
 	"\x11xudpMaxInnerConns\x18\x02 \x01(\x05R\x11xudpMaxInnerConns\x12(\n" +

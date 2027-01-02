@@ -29,8 +29,16 @@ type Config struct {
 	Address       *net.IPOrDomain        `protobuf:"bytes,1,opt,name=address,proto3" json:"address,omitempty"`
 	Port          uint32                 `protobuf:"varint,2,opt,name=port,proto3" json:"port,omitempty"`
 	User          *protocol.User         `protobuf:"bytes,3,opt,name=user,proto3" json:"user,omitempty"`
-	Authinfo      *vless.Account         `protobuf:"bytes,4,opt,name=authinfo,proto3" json:"authinfo,omitempty"`
-	Multiplex     *vless.Multiplex       `protobuf:"bytes,5,opt,name=multiplex,proto3" json:"multiplex,omitempty"`
+	Id            string                 `protobuf:"bytes,4,opt,name=id,proto3" json:"id,omitempty"`
+	Flow          string                 `protobuf:"bytes,5,opt,name=flow,proto3" json:"flow,omitempty"`
+	Encryption    string                 `protobuf:"bytes,6,opt,name=encryption,proto3" json:"encryption,omitempty"`
+	XorMode       uint32                 `protobuf:"varint,7,opt,name=xorMode,proto3" json:"xorMode,omitempty"`
+	Seconds       uint32                 `protobuf:"varint,8,opt,name=seconds,proto3" json:"seconds,omitempty"`
+	Padding       string                 `protobuf:"bytes,9,opt,name=padding,proto3" json:"padding,omitempty"`
+	Reverse       *vless.Reverse         `protobuf:"bytes,10,opt,name=reverse,proto3" json:"reverse,omitempty"`
+	Multiplex     *vless.Multiplex       `protobuf:"bytes,11,opt,name=multiplex,proto3" json:"multiplex,omitempty"`
+	Testpre       uint32                 `protobuf:"varint,12,opt,name=testpre,proto3" json:"testpre,omitempty"`
+	Testseed      []uint32               `protobuf:"varint,13,rep,packed,name=testseed,proto3" json:"testseed,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -86,9 +94,51 @@ func (x *Config) GetUser() *protocol.User {
 	return nil
 }
 
-func (x *Config) GetAuthinfo() *vless.Account {
+func (x *Config) GetId() string {
 	if x != nil {
-		return x.Authinfo
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Config) GetFlow() string {
+	if x != nil {
+		return x.Flow
+	}
+	return ""
+}
+
+func (x *Config) GetEncryption() string {
+	if x != nil {
+		return x.Encryption
+	}
+	return ""
+}
+
+func (x *Config) GetXorMode() uint32 {
+	if x != nil {
+		return x.XorMode
+	}
+	return 0
+}
+
+func (x *Config) GetSeconds() uint32 {
+	if x != nil {
+		return x.Seconds
+	}
+	return 0
+}
+
+func (x *Config) GetPadding() string {
+	if x != nil {
+		return x.Padding
+	}
+	return ""
+}
+
+func (x *Config) GetReverse() *vless.Reverse {
+	if x != nil {
+		return x.Reverse
 	}
 	return nil
 }
@@ -100,17 +150,42 @@ func (x *Config) GetMultiplex() *vless.Multiplex {
 	return nil
 }
 
+func (x *Config) GetTestpre() uint32 {
+	if x != nil {
+		return x.Testpre
+	}
+	return 0
+}
+
+func (x *Config) GetTestseed() []uint32 {
+	if x != nil {
+		return x.Testseed
+	}
+	return nil
+}
+
 var File_proxy_vless_outbound_config_proto protoreflect.FileDescriptor
 
 const file_proxy_vless_outbound_config_proto_rawDesc = "" +
 	"\n" +
-	"!proxy/vless/outbound/config.proto\x12\x19xray.proxy.vless.outbound\x1a\x18common/net/address.proto\x1a\x1acommon/protocol/user.proto\x1a\x19proxy/vless/account.proto\"\xf5\x01\n" +
+	"!proxy/vless/outbound/config.proto\x12\x19xray.proxy.vless.outbound\x1a\x18common/net/address.proto\x1a\x1acommon/protocol/user.proto\x1a\x19proxy/vless/account.proto\"\xbb\x03\n" +
 	"\x06Config\x125\n" +
 	"\aaddress\x18\x01 \x01(\v2\x1b.xray.common.net.IPOrDomainR\aaddress\x12\x12\n" +
 	"\x04port\x18\x02 \x01(\rR\x04port\x12.\n" +
-	"\x04user\x18\x03 \x01(\v2\x1a.xray.common.protocol.UserR\x04user\x125\n" +
-	"\bauthinfo\x18\x04 \x01(\v2\x19.xray.proxy.vless.AccountR\bauthinfo\x129\n" +
-	"\tmultiplex\x18\x05 \x01(\v2\x1b.xray.proxy.vless.MultiplexR\tmultiplexBm\n" +
+	"\x04user\x18\x03 \x01(\v2\x1a.xray.common.protocol.UserR\x04user\x12\x0e\n" +
+	"\x02id\x18\x04 \x01(\tR\x02id\x12\x12\n" +
+	"\x04flow\x18\x05 \x01(\tR\x04flow\x12\x1e\n" +
+	"\n" +
+	"encryption\x18\x06 \x01(\tR\n" +
+	"encryption\x12\x18\n" +
+	"\axorMode\x18\a \x01(\rR\axorMode\x12\x18\n" +
+	"\aseconds\x18\b \x01(\rR\aseconds\x12\x18\n" +
+	"\apadding\x18\t \x01(\tR\apadding\x123\n" +
+	"\areverse\x18\n" +
+	" \x01(\v2\x19.xray.proxy.vless.ReverseR\areverse\x129\n" +
+	"\tmultiplex\x18\v \x01(\v2\x1b.xray.proxy.vless.MultiplexR\tmultiplex\x12\x18\n" +
+	"\atestpre\x18\f \x01(\rR\atestpre\x12\x1a\n" +
+	"\btestseed\x18\r \x03(\rR\btestseedBm\n" +
 	"\x1dcom.xray.proxy.vless.outboundP\x01Z.github.com/xtls/xray-core/proxy/vless/outbound\xaa\x02\x19Xray.Proxy.Vless.Outboundb\x06proto3"
 
 var (
@@ -130,13 +205,13 @@ var file_proxy_vless_outbound_config_proto_goTypes = []any{
 	(*Config)(nil),          // 0: xray.proxy.vless.outbound.Config
 	(*net.IPOrDomain)(nil),  // 1: xray.common.net.IPOrDomain
 	(*protocol.User)(nil),   // 2: xray.common.protocol.User
-	(*vless.Account)(nil),   // 3: xray.proxy.vless.Account
+	(*vless.Reverse)(nil),   // 3: xray.proxy.vless.Reverse
 	(*vless.Multiplex)(nil), // 4: xray.proxy.vless.Multiplex
 }
 var file_proxy_vless_outbound_config_proto_depIdxs = []int32{
 	1, // 0: xray.proxy.vless.outbound.Config.address:type_name -> xray.common.net.IPOrDomain
 	2, // 1: xray.proxy.vless.outbound.Config.user:type_name -> xray.common.protocol.User
-	3, // 2: xray.proxy.vless.outbound.Config.authinfo:type_name -> xray.proxy.vless.Account
+	3, // 2: xray.proxy.vless.outbound.Config.reverse:type_name -> xray.proxy.vless.Reverse
 	4, // 3: xray.proxy.vless.outbound.Config.multiplex:type_name -> xray.proxy.vless.Multiplex
 	4, // [4:4] is the sub-list for method output_type
 	4, // [4:4] is the sub-list for method input_type

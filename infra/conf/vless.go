@@ -260,40 +260,35 @@ func (c *VLessOutboundConfig) Build() (proto.Message, error) {
 		return nil, errors.New(`VLESS users: "flow" doesn't support "` + c.Flow + `" in this version`)
 	}
 
-	account := &vless.Account{
-		Id:   uid.String(),
-		Flow: c.Flow,
+	enc, err := parseVLESSEncryption(account.Encryption, true)
+	if err != nil {
+		return nil, err
+	}
+
+	config := &outbound.Config{
+		Address: c.Address.Build(),
+		Port:    uint32(c.Port),
+		Id:      uid.String(),
+		Flow:    c.Flow,
 		// Seed: c.Seed,
-		Encryption: c.Encryption,
+		Encryption: enc.key,
+		Padding:    enc.padding,
+		XorMode:    enc.xorMode,
+		Seconds:    enc.seconds,
+		Multiplex:  multiplex,
 		Testpre:    c.Testpre,
 		Testseed:   c.Testseed,
+		User: &protocol.User{
+			Level: c.Level,
+			Email: c.Email,
+		},
 	}
 	if c.Reverse != nil {
 		rvs, err := c.Reverse.Build()
 		if err != nil {
 			return nil, err
 		}
-		account.Reverse = rvs
-	}
-
-	enc, err := parseVLESSEncryption(account.Encryption, true)
-	if err != nil {
-		return nil, err
-	}
-	account.Encryption = enc.key
-	account.Padding = enc.padding
-	account.XorMode = enc.xorMode
-	account.Seconds = enc.seconds
-
-	config := &outbound.Config{
-		Address:   c.Address.Build(),
-		Port:      uint32(c.Port),
-		Authinfo:  account,
-		Multiplex: multiplex,
-		User: &protocol.User{
-			Level: c.Level,
-			Email: c.Email,
-		},
+		config.Reverse = rvs
 	}
 
 	return config, nil

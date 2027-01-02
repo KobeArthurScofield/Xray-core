@@ -71,10 +71,8 @@ func TestSocksOutboundConfig(t *testing.T) {
 				User: &protocol.User{
 					Email: "test@email.com",
 				},
-				Authinfo: &socks.Account{
-					Username: "test user",
-					Password: "test pass",
-				},
+				Username: "test user",
+				Password: "test pass",
 			},
 		},
 	})

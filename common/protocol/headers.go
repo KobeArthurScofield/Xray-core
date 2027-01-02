@@ -29,24 +29,10 @@ func (c RequestCommand) TransferType() TransferType {
 	}
 }
 
-const (
-	// [DEPRECATED 2023-06] RequestOptionChunkStream indicates request payload is chunked. Each chunk consists of length, authentication and payload.
-	RequestOptionChunkStream bitmask.Byte = 0x01
-
-	// 0x02 legacy setting
-
-	RequestOptionChunkMasking bitmask.Byte = 0x04
-
-	RequestOptionGlobalPadding bitmask.Byte = 0x08
-
-	RequestOptionAuthenticatedLength bitmask.Byte = 0x10
-)
-
 type RequestHeader struct {
 	Version  byte
 	Command  RequestCommand
 	Option   bitmask.Byte
-	Security SecurityType
 	Port     net.Port
 	Address  net.Address
 	User     *MemoryUser
@@ -59,10 +45,6 @@ func (h *RequestHeader) Destination() net.Destination {
 	}
 	return net.TCPDestination(h.Address, h.Port)
 }
-
-const (
-	ResponseOptionConnectionReuse bitmask.Byte = 0x01
-)
 
 type ResponseCommand interface{}
 
@@ -80,16 +62,6 @@ var (
 
 	HasAESGCMHardwareSupport = hasGCMAsmAMD64 || hasGCMAsmARM64 || hasGCMAsmS390X || hasGCMAsmPPC64
 )
-
-func (sc *SecurityConfig) GetSecurityType() SecurityType {
-	if sc == nil || sc.Type == SecurityType_AUTO {
-		if HasAESGCMHardwareSupport {
-			return SecurityType_AES128_GCM
-		}
-		return SecurityType_CHACHA20_POLY1305
-	}
-	return sc.Type
-}
 
 func isDomainTooLong(domain string) bool {
 	return len(domain) > 256
