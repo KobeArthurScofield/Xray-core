@@ -15,6 +15,8 @@ message Config {
   xray.common.net.IPOrDomain address = 1;
   uint32 port = 2;
   xray.common.protocol.User user = 3;
-  xray.proxy.vmess.Account authinfo = 4;
-  xray.proxy.vless.Multiplex multiplex = 5;
+  string id = 4;
+  xray.proxy.vmess.SecurityConfig security_settings = 5;
+  string tests_enabled = 6;
+  xray.proxy.vless.Multiplex multiplex = 7;
 }

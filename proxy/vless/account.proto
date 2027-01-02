@@ -19,15 +19,10 @@ message Account {
   // Flow settings. May be "xtls-rprx-vision".
   string flow = 2;
 
-  string encryption = 3;
-  uint32 xorMode = 4;
-  uint32 seconds = 5;
-  string padding = 6;
+  Reverse reverse = 3;
 
-  Reverse reverse = 7;
-
-  uint32 testpre = 8;
-  repeated uint32 testseed = 9;
+  uint32 testpre = 4;
+  repeated uint32 testseed = 5;
 }
 
 message Multiplex {

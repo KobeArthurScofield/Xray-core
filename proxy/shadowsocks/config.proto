@@ -32,5 +32,6 @@ message ClientConfig {
   xray.common.net.IPOrDomain address = 1;
   uint32 port = 2;
   xray.common.protocol.User user = 3;
-  Account authinfo = 4;
+  string password = 4;
+  CipherType cipher_type = 5;
 }
