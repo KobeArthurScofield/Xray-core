@@ -63,6 +63,7 @@ func (sc *SecurityConfig) GetSecurityType() SecurityType {
 }
 
 func GetVMessSecurityFromString(sec string) SecurityConfig {
+	var secType SecurityType
 	switch strings.ToLower(sec) {
 	case "aes-128-gcm":
 		secType = SecurityType_AES128_GCM
@@ -73,7 +74,7 @@ func GetVMessSecurityFromString(sec string) SecurityConfig {
 	default:
 		secType = SecurityType_AUTO
 	}
-	return &SecurityConfig{
+	return SecurityConfig{
 		Type: secType,
 	}
 }

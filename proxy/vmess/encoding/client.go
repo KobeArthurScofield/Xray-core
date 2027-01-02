@@ -115,7 +115,7 @@ func (c *ClientSession) EncodeRequestBody(request *protocol.RequestHeader, write
 		}
 	}
 
-	switch request.Security {
+	switch request.Authinfo.Security {
 	case vmess.SecurityType_AES128_GCM:
 		aead := crypto.NewAesGcm(c.requestBodyKey[:])
 		auth := &crypto.AEADAuthenticator{
@@ -252,7 +252,7 @@ func (c *ClientSession) DecodeResponseBody(request *protocol.RequestHeader, read
 		}
 	}
 
-	switch request.Security {
+	switch request.Authinfo.Security {
 	case vmess.SecurityType_AES128_GCM:
 		aead := crypto.NewAesGcm(c.responseBodyKey[:])
 

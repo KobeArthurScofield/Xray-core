@@ -18,7 +18,7 @@ func (a *Account) AsAccount() (protocol.Account, error) {
 	}
 	return &MemoryAccount{
 		ID:       protocol.NewID(id),
-		Flow:     a.Flow,       // needs parser here?
+		Flow:     a.Flow,
 		Reverse:  a.Reverse,
 		Testpre:  a.Testpre,
 		Testseed: a.Testseed,

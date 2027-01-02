@@ -138,12 +138,10 @@ func (h *Handler) process(ctx context.Context, link *buf.Link, command protocol.
 		request.Command = protocol.RequestCommandUDP
 	}
 
-	request.Security = h.authinfo.Security
-
-	if request.Security == vmess.SecurityType_AES128_GCM || request.Security == vmess.SecurityType_CHACHA20_POLY1305 {
+	if request.Authinfo.Security == vmess.SecurityType_AES128_GCM || request.Authinfo.Security == vmess.SecurityType_CHACHA20_POLY1305 {
 		request.Option.Set(encoding.RequestOptionChunkMasking)
 	}
-	if shouldEnablePadding(request.Security) && request.Option.Has(encoding.RequestOptionChunkMasking) {
+	if shouldEnablePadding(request.Authinfo.Security) && request.Option.Has(encoding.RequestOptionChunkMasking) {
 		request.Option.Set(encoding.RequestOptionGlobalPadding)
 	}
 
